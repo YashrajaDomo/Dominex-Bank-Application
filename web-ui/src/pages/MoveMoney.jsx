@@ -61,7 +61,7 @@ export default function MoveMoney() {
 
         <aside className="space-y-4">
           <Card>
-            <h2 className="mb-3 text-sm font-semibold text-ink-900 dark:text-white">Your balances</h2>
+            <h2 className="mb-4 text-[15px] font-semibold tracking-tight text-ink-900 dark:text-white">Your balances</h2>
             {loading ? (
               <Skeleton className="h-20" />
             ) : accounts.length === 0 ? (
@@ -81,12 +81,12 @@ export default function MoveMoney() {
               </ul>
             )}
           </Card>
-          <Card className="bg-ink-900 text-ink-200 dark:bg-ink-850">
-            <h2 className="text-sm font-semibold text-white">Safe by design</h2>
-            <p className="mt-1 text-xs leading-relaxed text-ink-300">
+          <div className="surface-hero grain relative overflow-hidden rounded-2xl p-5 text-ink-200 shadow-soft ring-1 ring-white/10 sm:p-6">
+            <p className="eyebrow text-gold-300">Safe by design</p>
+            <p className="mt-2 text-[13px] leading-relaxed text-ink-300">
               Every transfer carries a unique request ID. If your connection drops and you retry, we recognise it and never debit you twice.
             </p>
-          </Card>
+          </div>
         </aside>
       </div>
     </>

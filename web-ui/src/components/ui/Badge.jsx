@@ -10,7 +10,7 @@ const TONES = {
 export default function Badge({ tone = 'neutral', dot = false, icon: Icon, className = '', children, ...rest }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ring-1 ring-inset ${TONES[tone] || TONES.neutral} ${className}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide ring-1 ring-inset ${TONES[tone] || TONES.neutral} ${className}`}
       {...rest}
     >
       {dot && <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />}

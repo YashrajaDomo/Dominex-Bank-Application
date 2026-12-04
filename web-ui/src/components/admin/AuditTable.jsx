@@ -8,7 +8,7 @@ import { formatDateTime, formatNumber } from '../../lib/format';
 export default function AuditTable({ rows }) {
   const [open, setOpen] = useState(null);
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full min-w-[900px] text-sm">
         <thead className="text-left text-xs uppercase tracking-wide text-ink-400">
           <tr>
@@ -23,7 +23,7 @@ export default function AuditTable({ rows }) {
             <th scope="col" className="px-3 py-3 font-medium">Correlation ID</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-ink-100 dark:divide-ink-800">
+        <tbody className="divide-y divide-ink-900/[0.06] dark:divide-white/[0.06]">
           {rows.map((r) => {
             const expanded = open === r.id;
             return (

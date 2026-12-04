@@ -33,22 +33,22 @@ function errorResponse(err) {
 function Welcome({ onPick, name }) {
   return (
     <div className="mx-auto flex max-w-xl flex-col items-center py-8 text-center sm:py-12">
-      <span className="relative mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-ink-900 text-brand-400 shadow-lift dark:bg-white/10">
+      <span className="surface-hero relative mb-6 flex h-16 w-16 animate-scale-in items-center justify-center rounded-2xl text-gold-300 shadow-lift ring-1 ring-white/10">
         <Sparkles className="h-7 w-7" aria-hidden />
         <span className="absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-brand-500 text-white ring-4 ring-white dark:ring-ink-900">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden />
         </span>
       </span>
-      <h2 className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Hi{name ? ` ${name}` : ''}, how can I help?</h2>
+      <h2 className="font-display text-[26px] font-medium text-ink-900 dark:text-white">Hi{name ? ` ${name}` : ''}, how can I help?</h2>
       <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
         Ask about Dominex products, fees and policies, or get a plain-English explanation of your recent transactions. Answers cite their sources.
       </p>
-      <div className="mt-6 grid w-full gap-2 sm:grid-cols-2">
+      <div className="stagger mt-7 grid w-full gap-2.5 sm:grid-cols-2">
         {SUGGESTIONS.slice(0, 4).map((s) => (
           <button
             key={s}
             onClick={() => onPick(s)}
-            className="group flex items-start gap-2.5 rounded-xl border border-ink-200 bg-white p-3 text-left text-sm text-ink-700 transition-all hover:-translate-y-0.5 hover:border-brand-400 hover:shadow-soft dark:border-ink-700 dark:bg-ink-850 dark:text-ink-200"
+            className="lift group flex items-start gap-2.5 rounded-2xl border border-ink-900/[0.07] bg-white p-3.5 text-left text-sm text-ink-700 shadow-soft hover:border-brand-400/60 dark:border-white/[0.08] dark:bg-white/[0.03] dark:text-ink-200"
           >
             {/transaction/i.test(s) ? <Receipt className="mt-0.5 h-4 w-4 shrink-0 text-sky-500" /> : <BookOpen className="mt-0.5 h-4 w-4 shrink-0 text-brand-500" />}
             {s}
@@ -153,7 +153,7 @@ export default function Assistant() {
     <div className="flex h-[calc(100dvh-11rem)] min-h-[520px] flex-col lg:h-[calc(100dvh-7rem)]">
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-ink-900 dark:text-white">
+          <h1 className="font-display flex items-center gap-2 text-[28px] font-medium text-ink-900 sm:text-[32px] dark:text-white">
             Dominex Assistant
             <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand-700 ring-1 ring-inset ring-brand-200 dark:bg-brand-500/10 dark:text-brand-300 dark:ring-brand-500/30">
               AI
@@ -197,7 +197,7 @@ export default function Assistant() {
           <div ref={endRef} />
         </div>
 
-        <div className="border-t border-ink-100 bg-white/80 p-3 sm:p-4 dark:border-ink-800 dark:bg-ink-900/80">
+        <div className="border-t border-ink-900/[0.07] bg-white/80 p-3 sm:p-4 dark:border-white/[0.08] dark:bg-ink-900/80">
           {messages.length > 0 && (
             <div className="-mx-1 mb-2.5 flex gap-1.5 overflow-x-auto px-1 pb-1 scrollbar-thin" aria-label="Suggested prompts">
               {SUGGESTIONS.map((s) => (
@@ -205,7 +205,7 @@ export default function Assistant() {
                   key={s}
                   onClick={() => send(s)}
                   disabled={pending}
-                  className="shrink-0 rounded-full border border-ink-200 bg-white px-3 py-1 text-xs text-ink-600 transition-colors hover:border-brand-400 hover:text-ink-900 disabled:opacity-50 dark:border-ink-700 dark:bg-ink-850 dark:text-ink-300"
+                  className="shrink-0 rounded-full border border-ink-900/[0.08] bg-white px-3 py-1 text-xs text-ink-600 transition-all duration-200 hover:border-brand-400 hover:bg-brand-50 hover:text-ink-900 motion-safe:active:scale-95 disabled:opacity-50 dark:border-white/10 dark:bg-white/[0.03] dark:text-ink-300 dark:hover:bg-brand-500/10"
                 >
                   {s}
                 </button>
@@ -217,7 +217,7 @@ export default function Assistant() {
               e.preventDefault();
               send();
             }}
-            className="flex items-end gap-2 rounded-2xl border border-ink-200 bg-white p-1.5 pl-3 shadow-sm transition-shadow focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/15 dark:border-ink-700 dark:bg-ink-950"
+            className="flex items-end gap-2 rounded-2xl border border-ink-900/10 bg-white p-1.5 pl-3 shadow-soft transition-[border-color,box-shadow] duration-200 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/15 dark:border-white/10 dark:bg-ink-950"
           >
             <MessageSquareText className="mb-2.5 h-4 w-4 shrink-0 text-ink-400" aria-hidden />
             <label htmlFor="chat-input" className="sr-only">
@@ -243,10 +243,10 @@ export default function Assistant() {
             <button
               type="submit"
               disabled={!input.trim() || pending}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink-900 text-white transition-all hover:bg-brand-600 disabled:bg-ink-200 disabled:text-ink-400 dark:bg-brand-500 dark:text-ink-950 dark:disabled:bg-ink-800"
+              className="group flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink-900 text-white transition-all duration-200 hover:bg-brand-600 hover:shadow-glow motion-safe:active:scale-90 disabled:bg-ink-200 disabled:shadow-none disabled:text-ink-400 dark:bg-brand-500 dark:text-ink-950 dark:disabled:bg-ink-800"
               aria-label="Send message"
             >
-              <ArrowUp className="h-4 w-4" />
+              <ArrowUp className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5" />
             </button>
           </form>
           <p className="mt-2 flex items-center justify-center gap-1.5 text-center text-[11px] text-ink-400">

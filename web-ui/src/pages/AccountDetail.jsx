@@ -44,7 +44,7 @@ export default function AccountDetail() {
               <div className="flex items-center gap-4">
                 <AccountIcon type={a.type} className="h-12 w-12" />
                 <div>
-                  <h1 className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">{a.nickname || `${ACCOUNT_TYPE_LABEL[a.type]} account`}</h1>
+                  <h1 className="font-display text-2xl font-medium text-ink-900 dark:text-white">{a.nickname || `${ACCOUNT_TYPE_LABEL[a.type]} account`}</h1>
                   <AccountNumber value={a.accountNumber} className="text-sm text-ink-500 dark:text-ink-400" />
                 </div>
               </div>
@@ -55,28 +55,28 @@ export default function AccountDetail() {
                 </Badge>
               </div>
             </div>
-            <p className="mt-8 text-sm text-ink-500 dark:text-ink-400">Available balance</p>
-            <Money value={a.balance} className="text-4xl font-semibold tracking-tight text-ink-900 dark:text-white" />
-            <dl className="mt-6 grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
+            <p className="eyebrow mt-9 text-ink-400 dark:text-ink-500">Available balance</p>
+            <Money value={a.balance} className="font-display mt-2 block text-5xl font-medium leading-none text-ink-900 dark:text-white" />
+            <dl className="mt-8 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-ink-900/[0.06] pt-6 text-sm sm:grid-cols-4 dark:border-white/[0.06]">
               <div>
-                <dt className="text-ink-500 dark:text-ink-400">Holder</dt>
+                <dt className="eyebrow mb-1 text-ink-400 dark:text-ink-500">Holder</dt>
                 <dd className="font-medium text-ink-900 dark:text-white">{a.holderName || '—'}</dd>
               </div>
               <div>
-                <dt className="text-ink-500 dark:text-ink-400">Currency</dt>
+                <dt className="eyebrow mb-1 text-ink-400 dark:text-ink-500">Currency</dt>
                 <dd className="font-medium text-ink-900 dark:text-white">{a.currency || 'INR'}</dd>
               </div>
               <div>
-                <dt className="text-ink-500 dark:text-ink-400">Opened</dt>
+                <dt className="eyebrow mb-1 text-ink-400 dark:text-ink-500">Opened</dt>
                 <dd className="font-medium text-ink-900 dark:text-white">{formatDate(a.createdAt)}</dd>
               </div>
               <div>
-                <dt className="text-ink-500 dark:text-ink-400">Type</dt>
+                <dt className="eyebrow mb-1 text-ink-400 dark:text-ink-500">Type</dt>
                 <dd className="font-medium text-ink-900 dark:text-white">{ACCOUNT_TYPE_LABEL[a.type] || a.type}</dd>
               </div>
             </dl>
           </div>
-          <div className="flex flex-wrap gap-2 border-t border-ink-100 bg-ink-50/60 px-6 py-4 sm:px-8 dark:border-ink-800 dark:bg-ink-850/50">
+          <div className="flex flex-wrap gap-2 border-t border-ink-900/[0.06] bg-canvas/60 px-6 py-4 sm:px-8 dark:border-white/[0.06] dark:bg-white/[0.02]">
             <Button size="sm" variant="secondary" icon={ArrowDownToLine} to={`/move?tab=deposit&account=${a.id}`}>Deposit</Button>
             <Button size="sm" variant="secondary" icon={ArrowUpFromLine} to={`/move?tab=withdraw&account=${a.id}`}>Withdraw</Button>
             <Button size="sm" variant="secondary" icon={ArrowLeftRight} to={`/move?tab=transfer&account=${a.id}`}>Transfer</Button>
@@ -95,7 +95,7 @@ export default function AccountDetail() {
           ) : entries.length === 0 ? (
             <EmptyState icon={Inbox} title="No recent activity" description="Transactions on this account will appear here." compact />
           ) : (
-            <ul className="-my-1 divide-y divide-ink-100 dark:divide-ink-800">
+            <ul className="-my-1 divide-y divide-ink-900/[0.06] dark:divide-white/[0.06]">
               {entries.map((e) => (
                 <EntryRow key={e.id} entry={e} showAccount={false} />
               ))}

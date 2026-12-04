@@ -16,7 +16,8 @@ import { Accounts, Transactions } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
 import { useProfile } from '../context/ProfileContext';
 import { useNotifications } from '../context/NotificationsContext';
-import { greeting, signedAmount, timeAgo } from '../lib/format';
+import { formatINR, greeting, signedAmount, timeAgo } from '../lib/format';
+import { useCountUp } from '../hooks/useCountUp';
 
 const ACTIONS = [
   { to: '/move?tab=deposit', label: 'Deposit', icon: ArrowDownToLine },
@@ -38,34 +39,37 @@ function Hero({ accounts, loading, entries }) {
     return { inflow: i, outflow: o };
   }, [entries]);
 
+  const shown = useCountUp(loading ? 0 : total);
+
   return (
-    <div className="relative overflow-hidden rounded-3xl bg-ink-900 p-6 text-white shadow-lift sm:p-8 dark:bg-ink-850 dark:ring-1 dark:ring-ink-800">
-      <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-brand-500/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-sky-400/10 blur-3xl" />
-      <div className="relative flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+    <div className="surface-hero grain relative overflow-hidden rounded-[28px] p-6 text-white shadow-lift ring-1 ring-white/10 sm:p-9">
+      <svg className="pointer-events-none absolute -right-10 -top-10 h-64 w-64 text-white/[0.04]" viewBox="0 0 64 64" aria-hidden>
+        <path fillRule="evenodd" fill="currentColor" d="M18 15h13.5C41.2 15 49 22.6 49 32s-7.8 17-17.5 17H18V15zm8 7.5v19h5.3c5.4 0 9.7-4.2 9.7-9.5s-4.3-9.5-9.7-9.5H26z" />
+      </svg>
+      <div className="relative flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="flex items-center gap-2 text-sm text-ink-300">
-            <Wallet className="h-4 w-4" aria-hidden /> Total balance
+          <p className="eyebrow flex items-center gap-2 text-gold-300/90">
+            <Wallet className="h-3.5 w-3.5" aria-hidden /> Total balance
           </p>
           {loading ? (
-            <Skeleton className="mt-3 h-10 w-56 !bg-white/10" />
+            <Skeleton className="mt-4 h-12 w-64 !bg-white/10" />
           ) : (
-            <p className="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">
-              <Money value={total} />
+            <p className="font-display mt-3 text-[44px] font-medium leading-none tabular-nums sm:text-6xl" aria-label={formatINR(total)}>
+              <span aria-hidden>{formatINR(shown)}</span>
             </p>
           )}
-          <p className="mt-2 text-sm text-ink-400">
+          <p className="mt-3 text-sm text-ink-300">
             Across {accounts?.length || 0} account{accounts?.length === 1 ? '' : 's'}
           </p>
         </div>
-        <div className="flex gap-3">
-          <div className="rounded-2xl bg-white/5 px-4 py-3 ring-1 ring-white/10">
+        <div className="grid grid-cols-2 gap-3 sm:flex">
+          <div className="rounded-2xl bg-white/[0.06] px-4 py-3 ring-1 ring-white/10 backdrop-blur-sm transition-colors hover:bg-white/[0.09]">
             <p className="flex items-center gap-1.5 text-xs text-ink-300">
               <TrendingUp className="h-3.5 w-3.5 text-brand-400" aria-hidden /> Money in
             </p>
             <Money value={inflow} className="mt-1 block text-base font-semibold" />
           </div>
-          <div className="rounded-2xl bg-white/5 px-4 py-3 ring-1 ring-white/10">
+          <div className="rounded-2xl bg-white/[0.06] px-4 py-3 ring-1 ring-white/10 backdrop-blur-sm transition-colors hover:bg-white/[0.09]">
             <p className="flex items-center gap-1.5 text-xs text-ink-300">
               <TrendingDown className="h-3.5 w-3.5 text-ink-300" aria-hidden /> Money out
             </p>
@@ -73,7 +77,8 @@ function Hero({ accounts, loading, entries }) {
           </div>
         </div>
       </div>
-      <p className="relative mt-4 text-[11px] text-ink-500">In/out based on your most recent activity.</p>
+      <div className="hairline-gold relative mt-7 opacity-60" aria-hidden />
+      <p className="relative mt-3 text-[11px] text-ink-400">In/out based on your most recent activity.</p>
     </div>
   );
 }
@@ -91,13 +96,13 @@ export default function Dashboard() {
   const firstName = (profile?.fullName || user?.fullName || '').split(' ')[0];
 
   return (
-    <div className="space-y-6">
+    <div className="stagger space-y-7">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm text-ink-500 dark:text-ink-400">
+          <p className="eyebrow text-gold-600 dark:text-gold-400">
             {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long' })}
           </p>
-          <h1 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-[28px] dark:text-white">
+          <h1 className="font-display mt-2 text-[30px] font-medium leading-tight text-ink-900 sm:text-[38px] dark:text-white">
             {greeting()}
             {firstName ? `, ${firstName}` : ''}
           </h1>
@@ -119,9 +124,9 @@ export default function Dashboard() {
           <Link
             key={label}
             to={to}
-            className="group flex flex-col items-center gap-2 rounded-2xl border border-ink-100 bg-white px-2 py-4 text-center shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift dark:border-ink-800 dark:bg-ink-900"
+            className="lift group flex flex-col items-center gap-2.5 rounded-2xl border border-ink-900/[0.06] bg-white px-2 py-4 text-center shadow-soft dark:border-white/[0.07] dark:bg-ink-900/80"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink-900 text-white transition-colors group-hover:bg-brand-600 dark:bg-white/10">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink-900 text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.1)] transition-all duration-300 group-hover:bg-brand-600 group-hover:shadow-glow motion-safe:group-hover:-rotate-3 dark:bg-white/10">
               <Icon className="h-5 w-5" aria-hidden />
             </span>
             <span className="text-xs font-medium text-ink-700 sm:text-sm dark:text-ink-200">{label}</span>
@@ -130,8 +135,8 @@ export default function Dashboard() {
       </nav>
 
       <section aria-labelledby="accounts-h">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 id="accounts-h" className="text-base font-semibold text-ink-900 dark:text-white">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 id="accounts-h" className="font-display text-xl font-medium text-ink-900 dark:text-white">
             Your accounts
           </h2>
           <Link to="/accounts" className="inline-flex items-center gap-1 text-sm font-medium text-ink-500 hover:text-ink-900 dark:hover:text-white">
@@ -159,7 +164,7 @@ export default function Dashboard() {
             />
           </Card>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {list.map((a) => (
               <AccountCard key={a.id} account={a} />
             ))}
@@ -185,7 +190,7 @@ export default function Dashboard() {
           ) : entries.length === 0 ? (
             <EmptyState icon={Inbox} title="No transactions yet" description="Make a deposit to see your activity here." action={<Button size="sm" to="/move?tab=deposit">Make a deposit</Button>} compact />
           ) : (
-            <ul className="-my-1 divide-y divide-ink-100 dark:divide-ink-800">
+            <ul className="-my-1 divide-y divide-ink-900/[0.06] dark:divide-white/[0.06]">
               {entries.slice(0, 6).map((e) => (
                 <EntryRow key={e.id} entry={e} />
               ))}
@@ -193,7 +198,7 @@ export default function Dashboard() {
           )}
         </Card>
 
-        <div className="space-y-6 lg:col-span-2">
+        <div className="min-w-0 space-y-6 lg:col-span-2">
           <Card>
             <CardHeader title="Balance trend" subtitle="Combined balance over recent activity" />
             {recent.loading || accounts.loading ? (

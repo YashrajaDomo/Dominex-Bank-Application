@@ -23,7 +23,7 @@ export default function Receipt({ title, amount, rows = [], replayed = false, ac
         </div>
       )}
 
-      <dl className="mx-auto mt-6 max-w-md divide-y divide-dashed divide-ink-200 rounded-2xl border border-ink-100 bg-ink-50/60 px-5 text-left text-sm dark:divide-ink-700 dark:border-ink-800 dark:bg-ink-850/60">
+      <dl className="mx-auto mt-6 max-w-md divide-y divide-dashed divide-ink-200 rounded-2xl border border-ink-900/[0.07] bg-ink-50/60 px-5 text-left text-sm dark:divide-ink-700 dark:border-white/[0.08] dark:bg-ink-850/60">
         {rows
           .filter((r) => r.value != null && r.value !== '')
           .map((r) => (

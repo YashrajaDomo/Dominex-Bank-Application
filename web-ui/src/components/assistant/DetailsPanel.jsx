@@ -57,7 +57,7 @@ export default function DetailsPanel({ r }) {
         )}
       </button>
       {open && (
-        <div className="mt-2 grid animate-fade-in gap-5 rounded-xl border border-ink-100 bg-ink-50/70 p-4 text-xs sm:grid-cols-2 dark:border-ink-800 dark:bg-ink-950/50">
+        <div className="mt-2 grid animate-fade-in gap-5 rounded-xl border border-ink-900/[0.07] bg-ink-50/70 p-4 text-xs sm:grid-cols-2 dark:border-white/[0.08] dark:bg-ink-950/50">
           <Section icon={ShieldCheck} title="Guardrails">
             <dl>
               <KV k="Outcome" v={g.outcome && <Badge tone={OUTCOME_TONE[g.outcome] || 'neutral'}>{g.outcome}</Badge>} />

@@ -76,10 +76,8 @@ export default function AuthPage({ mode }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
       {/* Brand panel */}
-      <aside className="relative hidden overflow-hidden bg-ink-950 p-12 text-white lg:flex lg:flex-col">
-        <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-brand-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-40 right-0 h-[28rem] w-[28rem] rounded-full bg-sky-500/10 blur-3xl" />
-        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.07]" aria-hidden>
+      <aside className="surface-hero grain relative hidden overflow-hidden p-12 text-white lg:flex lg:flex-col xl:p-16">
+        <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.05]" aria-hidden>
           <defs>
             <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
               <path d="M32 0H0V32" fill="none" stroke="white" strokeWidth="0.6" />
@@ -90,19 +88,20 @@ export default function AuthPage({ mode }) {
         <div className="relative">
           <Logo inverted />
         </div>
-        <div className="relative my-auto max-w-md">
-          <LogoMark className="mb-8 h-16 w-16 drop-shadow-2xl" />
-          <h1 className="text-4xl font-semibold leading-tight tracking-tight">
-            Banking that puts you <span className="text-brand-400">in command</span>.
+        <div className="stagger relative my-auto max-w-md">
+          <LogoMark className="mb-10 h-16 w-16 drop-shadow-2xl" />
+          <h1 className="font-display text-5xl font-medium leading-[1.05]">
+            Banking that puts you <em className="font-display italic text-gold-300">in command</em>.
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-ink-300">
+          <p className="mt-5 text-base leading-relaxed text-ink-300">
             Accounts, instant transfers and a policy-aware assistant — all in one calm, considered place.
           </p>
-          <ul className="mt-10 space-y-5">
+          <div className="hairline-gold mt-10" aria-hidden />
+          <ul className="mt-10 space-y-6">
             {TRUST.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex gap-4">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/5 ring-1 ring-white/10">
-                  <Icon className="h-5 w-5 text-brand-400" aria-hidden />
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] ring-1 ring-white/10 backdrop-blur-sm">
+                  <Icon className="h-5 w-5 text-gold-300" aria-hidden />
                 </span>
                 <div>
                   <p className="font-medium">{title}</p>
@@ -123,11 +122,12 @@ export default function AuthPage({ mode }) {
           </div>
           <ThemeToggle />
         </div>
-        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
-          <h2 className="text-2xl font-semibold tracking-tight text-ink-900 dark:text-white">
+        <div key={mode} className="mx-auto flex w-full max-w-sm flex-1 animate-page-in flex-col justify-center py-10">
+          <p className="eyebrow mb-3 text-gold-600 dark:text-gold-400">{isRegister ? 'New customer' : 'Secure sign-in'}</p>
+          <h2 className="font-display text-[34px] font-medium leading-tight text-ink-900 dark:text-white">
             {isRegister ? 'Open your Dominex account' : 'Welcome back'}
           </h2>
-          <p className="mt-1.5 text-sm text-ink-500 dark:text-ink-400">
+          <p className="mt-2 text-[15px] text-ink-500 dark:text-ink-400">
             {isRegister ? 'It takes about two minutes. No paperwork.' : 'Sign in to manage your money.'}
           </p>
 
@@ -163,7 +163,7 @@ export default function AuthPage({ mode }) {
                 <div className="mt-2 flex items-center gap-2" aria-live="polite">
                   <div className="flex flex-1 gap-1">
                     {[0, 1, 2, 3].map((i) => (
-                      <span key={i} className={`h-1 flex-1 rounded-full ${i < pwStrength ? STRENGTH_COLOR[pwStrength] : 'bg-ink-200 dark:bg-ink-700'}`} />
+                      <span key={i} className={`h-1 flex-1 rounded-full transition-colors duration-300 ${i < pwStrength ? STRENGTH_COLOR[pwStrength] : 'bg-ink-200 dark:bg-ink-700'}`} />
                     ))}
                   </div>
                   <span className="text-xs text-ink-500">{STRENGTH[pwStrength]}</span>

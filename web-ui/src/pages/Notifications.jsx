@@ -61,7 +61,7 @@ export default function Notifications() {
         ) : items.length === 0 ? (
           <EmptyState icon={BellOff} title="No notifications yet" description="Transfers, sign-ins and account alerts will show up here." />
         ) : (
-          <ul className="divide-y divide-ink-100 dark:divide-ink-800">
+          <ul className="divide-y divide-ink-900/[0.06] dark:divide-white/[0.06]">
             {items.map((n) => {
               const S = ICON[n.type] || { icon: Bell, cls: 'bg-ink-100 text-ink-600 dark:bg-ink-800' };
               const Icon = S.icon;

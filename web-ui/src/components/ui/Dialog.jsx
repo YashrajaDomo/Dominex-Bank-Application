@@ -40,13 +40,13 @@ export default function Dialog({ open, onClose, title, description, children, fo
       onClick={(e) => {
         if (e.target === ref.current && dismissable) onClose?.();
       }}
-      className={`m-auto w-[calc(100%-2rem)] ${width} rounded-2xl border border-ink-100 bg-white p-0 text-ink-900 shadow-lift open:animate-slide-up dark:border-ink-800 dark:bg-ink-900 dark:text-ink-100`}
+      className={`m-auto w-[calc(100%-2rem)] ${width} rounded-3xl border border-ink-900/[0.06] bg-white p-0 text-ink-900 shadow-lift open:animate-scale-in dark:border-white/10 dark:bg-ink-900 dark:text-ink-100`}
     >
       {open && (
-        <div className="p-6">
+        <div className="p-6 sm:p-7">
           <div className="mb-4 flex items-start justify-between gap-4">
             <div>
-              <h2 id={titleId} className="text-lg font-semibold text-ink-900 dark:text-white">
+              <h2 id={titleId} className="font-display text-xl font-medium text-ink-900 dark:text-white">
                 {title}
               </h2>
               {description && (

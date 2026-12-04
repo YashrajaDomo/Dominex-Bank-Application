@@ -70,7 +70,7 @@ export default function Dropzone({ onFiles, uploads = [] }) {
       {uploads.length > 0 && (
         <ul className="mt-3 space-y-2" aria-live="polite">
           {uploads.map((u) => (
-            <li key={u.id} className="flex items-center gap-3 rounded-xl border border-ink-100 px-3 py-2 dark:border-ink-800">
+            <li key={u.id} className="flex items-center gap-3 rounded-xl border border-ink-900/[0.07] px-3 py-2 dark:border-white/[0.08]">
               <FileText className="h-4 w-4 shrink-0 text-ink-400" aria-hidden />
               <div className="min-w-0 flex-1">
                 <div className="flex justify-between gap-2 text-xs">

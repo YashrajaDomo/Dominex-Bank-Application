@@ -28,7 +28,7 @@ export default function SourceChip({ source, index }) {
         <span
           id={id}
           role="tooltip"
-          className="absolute bottom-full left-0 z-30 mb-2 block w-72 animate-fade-in rounded-xl border border-ink-100 bg-white p-3 text-left text-xs shadow-lift dark:border-ink-700 dark:bg-ink-900"
+          className="absolute bottom-full left-0 z-30 mb-2 block w-72 animate-fade-in rounded-xl border border-ink-900/[0.07] bg-white p-3 text-left text-xs shadow-lift dark:border-ink-700 dark:bg-ink-900"
         >
           <span className="mb-1 flex items-center justify-between gap-2 font-semibold text-ink-900 dark:text-white">
             <span className="truncate">{source.document}</span>

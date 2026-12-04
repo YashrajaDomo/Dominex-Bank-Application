@@ -10,7 +10,7 @@ export function EntryIcon({ entry }) {
   return (
     <span
       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${
-        credit ? 'bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300' : 'bg-ink-100 text-ink-600 dark:bg-ink-800 dark:text-ink-300'
+        credit ? 'bg-brand-50 text-brand-600 ring-1 ring-brand-600/10 dark:bg-brand-500/10 dark:text-brand-300 dark:ring-brand-400/20' : 'bg-ink-900/[0.04] text-ink-600 ring-1 ring-ink-900/[0.05] dark:bg-white/5 dark:text-ink-300 dark:ring-white/10'
       }`}
     >
       <Icon className="h-[18px] w-[18px]" aria-hidden />
@@ -36,7 +36,7 @@ export default function EntryRow({ entry, showAccount = true }) {
           {showAccount && entry.accountNumber ? ` · ${maskAccount(entry.accountNumber)}` : ''} · {formatDateTime(entry.createdAt)}
         </p>
       </div>
-      <div className="text-right">
+      <div className="shrink-0 whitespace-nowrap text-right">
         <Money value={entry.amount} direction={entry.direction} signed className="text-sm font-semibold" />
         {entry.balanceAfter != null && (
           <p className="text-[11px] text-ink-400 tabular-nums">

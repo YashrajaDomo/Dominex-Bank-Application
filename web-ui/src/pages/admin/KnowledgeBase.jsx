@@ -184,7 +184,7 @@ export default function KnowledgeBase() {
       />
 
       <div className="grid gap-6 xl:grid-cols-[1fr_360px]">
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           {(ingesting || result) && (
             <Card>
               <CardHeader title="Ingestion run" icon={Database} />
@@ -224,9 +224,9 @@ export default function KnowledgeBase() {
             ) : list.length === 0 ? (
               <EmptyState icon={FileText} title="No documents yet" description="Upload your fee schedule, account terms or FAQs to teach the assistant." compact />
             ) : (
-              <div className="overflow-x-auto border-t border-ink-100 dark:border-ink-800">
+              <div className="relative overflow-x-auto border-t border-ink-900/[0.07] dark:border-white/[0.08]">
                 <table className="w-full min-w-[640px] text-sm">
-                  <thead className="text-left text-xs uppercase tracking-wide text-ink-400">
+                  <thead className="eyebrow whitespace-nowrap text-left text-ink-400">
                     <tr>
                       <th scope="col" className="px-5 py-3 font-medium">Name</th>
                       <th scope="col" className="px-5 py-3 font-medium">Type</th>
@@ -235,7 +235,7 @@ export default function KnowledgeBase() {
                       <th scope="col" className="px-5 py-3 text-right font-medium"><span className="sr-only">Actions</span></th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-ink-100 dark:divide-ink-800">
+                  <tbody className="divide-y divide-ink-900/[0.06] dark:divide-white/[0.06]">
                     {list.map((d) => (
                       <tr key={d.name} className="hover:bg-ink-50/60 dark:hover:bg-ink-850/60">
                         <td className="px-5 py-3">
@@ -247,8 +247,8 @@ export default function KnowledgeBase() {
                           </div>
                         </td>
                         <td className="px-5 py-3"><Badge>{TYPE_LABEL(d.contentType, d.name)}</Badge></td>
-                        <td className="px-5 py-3 text-right tabular-nums text-ink-600 dark:text-ink-300">{formatBytes(d.size)}</td>
-                        <td className="px-5 py-3 text-ink-500 dark:text-ink-400">{formatDateTime(d.lastModified)}</td>
+                        <td className="whitespace-nowrap px-5 py-3 text-right tabular-nums text-ink-600 dark:text-ink-300">{formatBytes(d.size)}</td>
+                        <td className="whitespace-nowrap px-5 py-3 text-ink-500 dark:text-ink-400">{formatDateTime(d.lastModified)}</td>
                         <td className="px-5 py-3">
                           <div className="flex justify-end gap-1">
                             <Button variant="ghost" size="icon" icon={Download} loading={downloading === d.name} onClick={() => download(d.name)} aria-label={`Download ${d.name}`} />

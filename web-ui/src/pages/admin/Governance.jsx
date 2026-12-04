@@ -141,7 +141,7 @@ export default function Governance() {
         ) : escRows.length === 0 ? (
           <EmptyState icon={Inbox} title="No escalations" description="When the assistant hands off a conversation, it lands here." compact />
         ) : (
-          <ul className="divide-y divide-ink-100 dark:divide-ink-800">
+          <ul className="divide-y divide-ink-900/[0.06] dark:divide-white/[0.06]">
             {escRows.map((e) => (
               <li key={e.id} className="flex flex-col gap-2 py-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
@@ -171,7 +171,7 @@ export default function Governance() {
         ) : auditRows.length === 0 ? (
           <EmptyState icon={ScrollText} title="No audit records yet" compact />
         ) : (
-          <div className="border-t border-ink-100 dark:border-ink-800">
+          <div className="border-t border-ink-900/[0.07] dark:border-white/[0.08]">
             <AuditTable rows={auditRows} />
           </div>
         )}

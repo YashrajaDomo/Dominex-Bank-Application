@@ -29,7 +29,7 @@ export default function Customers() {
     <>
       <PageHeader eyebrow="Administration" title="Customers" description={`${all.length} customer profile${all.length === 1 ? '' : 's'}`} />
       <Card padded={false}>
-        <div className="flex flex-col gap-3 border-b border-ink-100 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-ink-800">
+        <div className="flex flex-col gap-3 border-b border-ink-900/[0.07] p-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.08]">
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by KYC status">
             {['ALL', 'VERIFIED', 'PENDING', 'REJECTED'].map((k) => (
               <button
@@ -61,7 +61,7 @@ export default function Customers() {
         ) : rows.length === 0 ? (
           <EmptyState icon={Users} title={all.length ? 'No matching customers' : 'No customers yet'} description={all.length ? 'Try a different search or filter.' : 'Customer profiles appear after onboarding.'} />
         ) : (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full min-w-[760px] text-sm">
               <thead className="text-left text-xs uppercase tracking-wide text-ink-400">
                 <tr>
@@ -73,7 +73,7 @@ export default function Customers() {
                   <th scope="col" className="px-5 py-3 font-medium">Joined</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-ink-100 dark:divide-ink-800">
+              <tbody className="divide-y divide-ink-900/[0.06] dark:divide-white/[0.06]">
                 {rows.map((c) => (
                   <tr key={c.id} className="hover:bg-ink-50/60 dark:hover:bg-ink-850/60">
                     <td className="px-5 py-3">

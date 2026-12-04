@@ -15,7 +15,7 @@ export default function Tabs({ tabs, value, onChange, label = 'Tabs', className 
     refs.current[n]?.focus();
   };
   return (
-    <div role="tablist" aria-label={label} className={`inline-flex rounded-xl bg-ink-100 p-1 dark:bg-ink-800 ${className}`}>
+    <div role="tablist" aria-label={label} className={`inline-flex rounded-xl bg-ink-900/[0.05] p-1 ring-1 ring-inset ring-ink-900/[0.04] dark:bg-white/[0.05] dark:ring-white/5 ${className}`}>
       {tabs.map((t, i) => {
         const active = t.value === value;
         const Icon = t.icon;
@@ -30,9 +30,9 @@ export default function Tabs({ tabs, value, onChange, label = 'Tabs', className 
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(t.value)}
             onKeyDown={(e) => onKey(e, i)}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-all ${
+            className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium whitespace-nowrap transition-all duration-200 sm:gap-2 sm:px-4 ${
               active
-                ? 'bg-white text-ink-900 shadow-sm dark:bg-ink-950 dark:text-white'
+                ? 'bg-white text-ink-900 shadow-[0_1px_2px_rgb(11_17_32/0.08),0_2px_8px_-2px_rgb(11_17_32/0.08)] dark:bg-ink-800 dark:text-white'
                 : 'text-ink-500 hover:text-ink-800 dark:text-ink-400 dark:hover:text-ink-100'
             }`}
           >

@@ -6,7 +6,7 @@ export default function ReviewPanel({ heading, amount, rows, note }) {
     <div className="animate-slide-up">
       <p className="text-center text-sm text-ink-500 dark:text-ink-400">{heading}</p>
       <Money value={amount} className="mt-1 block text-center text-4xl font-semibold tracking-tight text-ink-900 dark:text-white" />
-      <dl className="mt-6 divide-y divide-ink-100 rounded-2xl border border-ink-100 text-sm dark:divide-ink-800 dark:border-ink-800">
+      <dl className="mt-6 divide-y divide-ink-100 rounded-2xl border border-ink-900/[0.07] text-sm dark:divide-ink-800 dark:border-white/[0.08]">
         {rows
           .filter((r) => r.value != null && r.value !== '')
           .map((r) => (

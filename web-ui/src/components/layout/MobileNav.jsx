@@ -27,21 +27,21 @@ export default function MobileNav() {
 
   const tabCls = ({ isActive }) =>
     `flex flex-1 flex-col items-center gap-1 py-2 text-[11px] font-medium transition-colors ${
-      isActive ? 'text-ink-900 dark:text-white' : 'text-ink-400 dark:text-ink-500'
+      isActive ? 'text-ink-900 dark:text-white' : 'text-ink-400 hover:text-ink-600 dark:text-ink-500'
     }`;
 
   return (
     <>
       <nav
         aria-label="Primary"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-100 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden dark:border-ink-800 dark:bg-ink-900/95"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-ink-900/[0.06] bg-white/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 lg:hidden dark:border-white/[0.06] dark:bg-ink-950/85"
       >
         <div className="mx-auto flex max-w-lg">
           {tabs.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} className={tabCls}>
               {({ isActive }) => (
                 <>
-                  <span className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${isActive ? 'bg-brand-100 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300' : ''}`}>
+                  <span className={`flex h-7 w-12 items-center justify-center rounded-full transition-all duration-300 ${isActive ? 'bg-ink-900 text-brand-300 shadow-[0_6px_14px_-6px_rgb(11_17_32/0.6)] dark:bg-brand-500/15 dark:text-brand-300' : 'motion-safe:active:scale-90'}`}>
                     <Icon className="h-5 w-5" aria-hidden />
                   </span>
                   {label}
@@ -61,7 +61,8 @@ export default function MobileNav() {
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu" id="mobile-drawer">
           <div className="absolute inset-0 animate-fade-in bg-ink-950/50 backdrop-blur-sm" onClick={() => setOpen(false)} />
-          <div className="absolute inset-x-0 bottom-0 max-h-[85vh] animate-slide-up overflow-y-auto rounded-t-3xl bg-white p-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)] shadow-lift dark:bg-ink-900">
+          <div className="absolute inset-x-0 bottom-0 max-h-[85vh] animate-slide-up overflow-y-auto rounded-t-[28px] bg-white p-5 pb-[calc(env(safe-area-inset-bottom)+1.25rem)] shadow-lift dark:bg-ink-900">
+            <div className="mx-auto -mt-2 mb-4 h-1 w-10 rounded-full bg-ink-200 dark:bg-ink-700" aria-hidden />
             <div className="mb-5 flex items-center justify-between">
               <Logo size="h-8 w-8" />
               <button onClick={() => setOpen(false)} className="rounded-lg p-2 text-ink-400 hover:bg-ink-100 dark:hover:bg-ink-800" aria-label="Close menu" autoFocus>

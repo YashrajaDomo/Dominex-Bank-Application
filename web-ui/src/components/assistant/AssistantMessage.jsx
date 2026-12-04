@@ -13,8 +13,8 @@ const CONFIDENCE = {
 };
 
 const TYPES = {
-  rag: { label: 'From Dominex policies', icon: BookOpen, card: 'border-ink-100 bg-white dark:border-ink-800 dark:bg-ink-900', iconCls: 'text-brand-600 dark:text-brand-400' },
-  transactions: { label: 'Transaction insight', icon: Receipt, card: 'border-ink-100 bg-white dark:border-ink-800 dark:bg-ink-900', iconCls: 'text-sky-600 dark:text-sky-400' },
+  rag: { label: 'From Dominex policies', icon: BookOpen, card: 'border-ink-900/[0.07] bg-white dark:border-white/[0.08] dark:bg-ink-900', iconCls: 'text-brand-600 dark:text-brand-400' },
+  transactions: { label: 'Transaction insight', icon: Receipt, card: 'border-ink-900/[0.07] bg-white dark:border-white/[0.08] dark:bg-ink-900', iconCls: 'text-sky-600 dark:text-sky-400' },
   not_found: {
     label: "Not covered by our documents",
     icon: SearchX,
@@ -49,9 +49,9 @@ const TYPES = {
 
 export function TypingIndicator() {
   return (
-    <div className="flex items-start gap-3" role="status" aria-label="Assistant is typing">
+    <div className="flex animate-fade-in items-start gap-3" role="status" aria-label="Assistant is typing">
       <Avatar />
-      <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-md border border-ink-100 bg-white px-4 py-3.5 shadow-soft dark:border-ink-800 dark:bg-ink-900">
+      <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-md border border-ink-900/[0.07] bg-white px-4 py-3.5 shadow-soft dark:border-white/[0.08] dark:bg-ink-900">
         {[0, 1, 2].map((i) => (
           <span key={i} className="h-2 w-2 animate-bounce-dot rounded-full bg-ink-400" style={{ animationDelay: `${i * 0.16}s` }} />
         ))}
@@ -62,7 +62,7 @@ export function TypingIndicator() {
 
 export function Avatar() {
   return (
-    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-ink-900 text-brand-400 shadow-sm dark:bg-white/10">
+    <span className="surface-hero flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-gold-300 shadow-sm ring-1 ring-white/10">
       <Sparkles className="h-4 w-4" aria-hidden />
     </span>
   );
@@ -70,9 +70,9 @@ export function Avatar() {
 
 export function UserMessage({ m }) {
   return (
-    <div className="flex justify-end">
+    <div className="flex animate-slide-up justify-end">
       <div className="max-w-[85%] sm:max-w-[75%]">
-        <div className="rounded-2xl rounded-tr-md bg-ink-900 px-4 py-2.5 text-sm leading-relaxed text-white shadow-soft dark:bg-brand-600">
+        <div className="rounded-2xl rounded-tr-md bg-gradient-to-b from-ink-800 to-ink-900 px-4 py-2.5 text-sm leading-relaxed text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_8px_20px_-10px_rgb(11_17_32/0.5)] dark:from-brand-600 dark:to-brand-700">
           {m.action && <span className="mb-0.5 block text-[11px] font-medium uppercase tracking-wide text-brand-300 dark:text-brand-100">Quick action</span>}
           <span className="whitespace-pre-wrap">{m.content}</span>
         </div>
@@ -91,7 +91,7 @@ export default function AssistantMessage({ m }) {
   const isEscalation = type === 'escalation' || r.escalated;
 
   return (
-    <div className="flex items-start gap-3">
+    <div className="flex animate-slide-up items-start gap-3">
       <Avatar />
       <div className="min-w-0 max-w-[92%] flex-1 sm:max-w-[85%]">
         <div className={`rounded-2xl rounded-tl-md border p-4 shadow-soft ${T.card}`}>
@@ -125,7 +125,7 @@ export default function AssistantMessage({ m }) {
           )}
 
           {sources.length > 0 && (
-            <div className="mt-4 border-t border-ink-100 pt-3 dark:border-ink-800">
+            <div className="mt-4 border-t border-ink-900/[0.07] pt-3 dark:border-white/[0.08]">
               <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-ink-400">Sources</p>
               <div className="flex flex-wrap gap-1.5">
                 {sources.map((s, i) => (

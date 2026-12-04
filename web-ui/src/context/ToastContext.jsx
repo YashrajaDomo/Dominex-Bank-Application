@@ -61,9 +61,9 @@ export function ToastProvider({ children }) {
             <div
               key={t.id}
               role={t.type === 'error' ? 'alert' : 'status'}
-              className="pointer-events-auto flex w-full max-w-sm animate-toast-in items-start gap-3 rounded-2xl border border-ink-100 bg-white p-4 shadow-lift dark:border-ink-800 dark:bg-ink-900"
+              className="pointer-events-auto relative flex w-full max-w-sm animate-toast-in items-start gap-3 overflow-hidden rounded-2xl border border-ink-900/[0.06] bg-white/95 p-4 shadow-lift backdrop-blur-xl dark:border-white/10 dark:bg-ink-900/95"
             >
-              <Icon className={`mt-0.5 h-5 w-5 shrink-0 ${S.ring}`} aria-hidden />
+              <Icon className={`mt-0.5 h-5 w-5 shrink-0 animate-pop ${S.ring}`} aria-hidden />
               <div className="min-w-0 flex-1">
                 {t.title && <p className="text-sm font-semibold text-ink-900 dark:text-white">{t.title}</p>}
                 {t.message && <p className="mt-0.5 text-sm text-ink-600 dark:text-ink-300">{t.message}</p>}

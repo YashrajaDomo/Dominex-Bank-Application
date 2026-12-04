@@ -31,7 +31,7 @@ export default function IngestResults({ result, force }) {
         ))}
       </dl>
       {docs.length > 0 && (
-        <div className="overflow-x-auto rounded-xl border border-ink-100 dark:border-ink-800">
+        <div className="relative overflow-x-auto rounded-xl border border-ink-900/[0.07] dark:border-white/[0.08]">
           <table className="w-full text-sm">
             <thead className="bg-ink-50/70 text-left text-xs uppercase tracking-wide text-ink-400 dark:bg-ink-850/60">
               <tr>
@@ -40,7 +40,7 @@ export default function IngestResults({ result, force }) {
                 <th scope="col" className="px-4 py-2.5 text-right font-medium">Chunks</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink-100 dark:divide-ink-800">
+            <tbody className="divide-y divide-ink-900/[0.06] dark:divide-white/[0.06]">
               {docs.map((d, i) => (
                 <tr key={`${d.name}-${i}`}>
                   <td className="px-4 py-2.5">

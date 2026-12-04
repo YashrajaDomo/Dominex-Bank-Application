@@ -31,7 +31,7 @@ const PRESETS = [
 
 function Summary({ label, value, tone }) {
   return (
-    <div className="rounded-2xl border border-ink-100 bg-white p-4 shadow-soft dark:border-ink-800 dark:bg-ink-900">
+    <div className="rounded-2xl border border-ink-900/[0.07] bg-white p-4 shadow-soft dark:border-white/[0.08] dark:bg-ink-900">
       <p className="text-xs text-ink-500 dark:text-ink-400">{label}</p>
       <Money value={value} className={`mt-1 block text-lg font-semibold ${tone || 'text-ink-900 dark:text-white'}`} />
     </div>
@@ -171,7 +171,7 @@ export default function Statements() {
           </div>
 
           <Card padded={false}>
-            <div className="flex flex-col gap-3 border-b border-ink-100 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-ink-800">
+            <div className="flex flex-col gap-3 border-b border-ink-900/[0.07] p-4 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.08]">
               <p className="text-sm font-medium text-ink-700 dark:text-ink-200">
                 {entries.length} transaction{entries.length === 1 ? '' : 's'} <span className="font-normal text-ink-400">· newest first</span>
               </p>
@@ -190,7 +190,7 @@ export default function Statements() {
             {entries.length === 0 ? (
               <EmptyState icon={FileText} title="No transactions in this period" description="Try a wider date range or a different account." compact />
             ) : (
-              <div className="overflow-x-auto">
+              <div className="relative overflow-x-auto">
                 <table className="w-full min-w-[720px] text-sm">
                   <caption className="sr-only">Statement entries</caption>
                   <thead>
@@ -203,7 +203,7 @@ export default function Statements() {
                       <th scope="col" className="px-4 py-3 text-right font-medium">Balance</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-ink-100 dark:divide-ink-800">
+                  <tbody className="divide-y divide-ink-900/[0.06] dark:divide-white/[0.06]">
                     {entries.map((e) => (
                       <tr key={e.id} className="hover:bg-ink-50/70 dark:hover:bg-ink-850/60">
                         <td className="whitespace-nowrap px-4 py-3 text-ink-500 dark:text-ink-400">{formatDateTime(e.createdAt)}</td>

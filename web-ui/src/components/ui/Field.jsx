@@ -2,14 +2,14 @@ import { forwardRef, useId, useState } from 'react';
 import { ChevronDown, Eye, EyeOff } from 'lucide-react';
 
 const base =
-  'block w-full rounded-xl border bg-white px-3.5 text-sm text-ink-900 placeholder:text-ink-400 shadow-sm transition-colors ' +
+  'block w-full rounded-xl border bg-white px-3.5 text-sm text-ink-900 placeholder:text-ink-400 shadow-[0_1px_2px_rgb(11_17_32/0.04)] transition-[border-color,box-shadow,background-color] duration-200 ' +
   'focus:outline-none focus:ring-4 disabled:cursor-not-allowed disabled:bg-ink-50 disabled:text-ink-400 ' +
-  'dark:bg-ink-900 dark:text-white dark:placeholder:text-ink-500 dark:disabled:bg-ink-850';
+  'dark:bg-white/[0.03] dark:text-white dark:placeholder:text-ink-500 dark:disabled:bg-ink-850';
 
 const tone = (error) =>
   error
     ? 'border-red-400 focus:border-red-500 focus:ring-red-500/15 dark:border-red-500/70'
-    : 'border-ink-200 focus:border-brand-500 focus:ring-brand-500/15 dark:border-ink-700 dark:focus:border-brand-500';
+    : 'border-ink-200/90 hover:border-ink-300 focus:border-brand-500 focus:ring-brand-500/15 dark:border-white/10 dark:hover:border-white/20 dark:focus:border-brand-500';
 
 function FieldShell({ id, label, hint, error, optional, children, className = '' }) {
   return (
@@ -22,7 +22,7 @@ function FieldShell({ id, label, hint, error, optional, children, className = ''
       )}
       {children}
       {error ? (
-        <p id={`${id}-err`} className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400" role="alert">
+        <p id={`${id}-err`} className="mt-1.5 animate-fade-in text-xs font-medium text-red-600 dark:text-red-400" role="alert">
           {error}
         </p>
       ) : hint ? (

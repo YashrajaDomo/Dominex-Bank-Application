@@ -15,7 +15,7 @@ function Tip({ active, payload }) {
   if (!active || !payload?.length) return null;
   const p = payload[0].payload;
   return (
-    <div className="rounded-lg border border-ink-100 bg-white px-3 py-2 text-xs shadow-lift dark:border-ink-700 dark:bg-ink-900">
+    <div className="rounded-lg border border-ink-900/[0.07] bg-white px-3 py-2 text-xs shadow-lift dark:border-ink-700 dark:bg-ink-900">
       <p className="font-mono text-ink-500">{p.key}</p>
       <p className="font-semibold tabular-nums text-ink-900 dark:text-white">{formatNumber(p.value)} requests</p>
     </div>

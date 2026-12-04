@@ -107,7 +107,7 @@ export default function Onboarding() {
   const firstName = (user?.fullName || '').split(' ')[0];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-ink-50 dark:from-ink-950 dark:to-ink-950">
+    <div className="min-h-screen">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-5 py-5">
         <Logo size="h-8 w-8" />
         <div className="flex items-center gap-1">
@@ -120,9 +120,9 @@ export default function Onboarding() {
       <main className="mx-auto max-w-2xl px-5 pb-16 pt-4">
         {step < 3 ? (
           <>
-            <p className="text-sm font-medium text-brand-600 dark:text-brand-400">Welcome{firstName ? `, ${firstName}` : ''}</p>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl dark:text-white">Let's set up your account</h1>
-            <p className="mb-8 mt-2 text-sm text-ink-500 dark:text-ink-400">Three quick steps and you're ready to bank.</p>
+            <p className="eyebrow text-gold-600 dark:text-gold-400">Welcome{firstName ? `, ${firstName}` : ''}</p>
+            <h1 className="font-display mt-2 text-[30px] font-medium leading-tight text-ink-900 sm:text-[38px] dark:text-white">Let's set up your account</h1>
+            <p className="mb-8 mt-2 text-[15px] text-ink-500 dark:text-ink-400">Three quick steps and you're ready to bank.</p>
             <Stepper step={step} />
           </>
         ) : null}
@@ -130,14 +130,14 @@ export default function Onboarding() {
         <Card className="animate-slide-up" key={step}>
           {step === 0 && (
             <>
-              <h2 className="text-lg font-semibold text-ink-900 dark:text-white">Tell us about yourself</h2>
+              <h2 className="font-display text-[22px] font-medium text-ink-900 dark:text-white">Tell us about yourself</h2>
               <p className="mb-6 mt-1 text-sm text-ink-500 dark:text-ink-400">We use this to set up your customer profile.</p>
               <ProfileForm initial={{ fullName: user?.fullName }} onSubmit={createProfile} submitText="Save and continue" submitIcon={ArrowRight} />
             </>
           )}
           {step === 1 && (
             <>
-              <h2 className="text-lg font-semibold text-ink-900 dark:text-white">Verify your identity</h2>
+              <h2 className="font-display text-[22px] font-medium text-ink-900 dark:text-white">Verify your identity</h2>
               <p className="mb-6 mt-1 text-sm text-ink-500 dark:text-ink-400">
                 Instant e-KYC unlocks higher limits. You can skip this and do it later from your profile.
               </p>
@@ -154,7 +154,7 @@ export default function Onboarding() {
           )}
           {step === 2 && (
             <>
-              <h2 className="text-lg font-semibold text-ink-900 dark:text-white">Open your first account</h2>
+              <h2 className="font-display text-[22px] font-medium text-ink-900 dark:text-white">Open your first account</h2>
               <p className="mb-6 mt-1 text-sm text-ink-500 dark:text-ink-400">Choose an account type — you can open more at any time.</p>
               <OpenAccountForm onSubmit={openAccount} submitText="Open account" />
             </>
@@ -164,7 +164,7 @@ export default function Onboarding() {
               <span className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 ring-1 ring-brand-100 dark:bg-brand-500/10 dark:ring-brand-500/20">
                 <PartyPopper className="h-8 w-8" aria-hidden />
               </span>
-              <h2 className="text-2xl font-semibold tracking-tight text-ink-900 dark:text-white">You're all set</h2>
+              <h2 className="font-display text-[30px] font-medium text-ink-900 dark:text-white">You're all set</h2>
               <p className="mx-auto mt-2 max-w-sm text-sm text-ink-500 dark:text-ink-400">
                 Your {ACCOUNT_TYPE_LABEL[account?.type] || ''} account is open and ready to use.
               </p>

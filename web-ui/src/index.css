@@ -3,7 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Typography: a refined serif for display moments, a precise sans for the interface. */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 
   /* Deep navy "ink" neutrals */
   --color-ink-50: #f5f7fb;
@@ -19,7 +22,11 @@
   --color-ink-900: #151d31;
   --color-ink-950: #0b1120;
 
-  /* Single refined accent: emerald */
+  /* Warm paper canvas for light mode: softer than pure white, reads "private bank" */
+  --color-canvas: #f6f5f1;
+  --color-canvas-deep: #eeece5;
+
+  /* Primary accent: emerald */
   --color-brand-50: #ecfdf5;
   --color-brand-100: #d1fae5;
   --color-brand-200: #a7f3d0;
@@ -31,14 +38,29 @@
   --color-brand-800: #065f46;
   --color-brand-900: #064e3b;
 
-  --shadow-soft: 0 1px 2px rgb(11 17 32 / 0.04), 0 6px 24px -8px rgb(11 17 32 / 0.10);
-  --shadow-lift: 0 2px 4px rgb(11 17 32 / 0.06), 0 16px 40px -12px rgb(11 17 32 / 0.22);
+  /* Secondary accent: champagne gold, used sparingly for premium detail */
+  --color-gold-100: #f6eedb;
+  --color-gold-200: #ecdcb6;
+  --color-gold-300: #e0c78f;
+  --color-gold-400: #cfae6b;
+  --color-gold-500: #b8944f;
+  --color-gold-600: #957438;
+
+  --shadow-soft: 0 1px 1px rgb(11 17 32 / 0.03), 0 2px 4px -1px rgb(11 17 32 / 0.04), 0 12px 32px -16px rgb(11 17 32 / 0.12);
+  --shadow-lift: 0 1px 2px rgb(11 17 32 / 0.05), 0 8px 16px -6px rgb(11 17 32 / 0.08), 0 28px 56px -20px rgb(11 17 32 / 0.24);
+  --shadow-glow: 0 0 0 1px rgb(16 185 129 / 0.25), 0 8px 30px -8px rgb(16 185 129 / 0.45);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 
   --animate-shimmer: shimmer 1.6s ease-in-out infinite;
-  --animate-fade-in: fade-in 0.25s ease-out both;
-  --animate-slide-up: slide-up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  --animate-toast-in: toast-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade-in: fade-in 0.3s ease-out both;
+  --animate-slide-up: slide-up 0.45s var(--ease-out-expo) both;
+  --animate-page-in: page-in 0.5s var(--ease-out-expo) both;
+  --animate-scale-in: scale-in 0.35s var(--ease-out-expo) both;
+  --animate-toast-in: toast-in 0.45s var(--ease-out-expo) both;
   --animate-bounce-dot: bounce-dot 1.2s ease-in-out infinite;
+  --animate-pop: pop 0.4s var(--ease-spring) both;
 
   @keyframes shimmer {
     0% { background-position: -400px 0; }
@@ -49,26 +71,60 @@
     to { opacity: 1; }
   }
   @keyframes slide-up {
-    from { opacity: 0; transform: translateY(8px); }
+    from { opacity: 0; transform: translateY(12px); }
     to { opacity: 1; transform: translateY(0); }
   }
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
   @keyframes toast-in {
-    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
   @keyframes bounce-dot {
     0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
     40% { transform: translateY(-4px); opacity: 1; }
   }
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
 }
 
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
   }
   body {
-    @apply bg-ink-50 text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-100;
+    @apply bg-canvas text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-100;
+    background-image:
+      radial-gradient(1200px 520px at 85% -12%, rgb(16 185 129 / 0.07), transparent 60%),
+      radial-gradient(900px 480px at -10% 0%, rgb(207 174 107 / 0.08), transparent 55%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(1200px 520px at 85% -12%, rgb(16 185 129 / 0.08), transparent 60%),
+      radial-gradient(900px 480px at -10% 0%, rgb(207 174 107 / 0.05), transparent 55%);
+  }
+  /* Grid items may shrink below their content (long rows, tables) instead of widening the page on mobile. */
+  :where(.grid) > * {
+    min-width: 0;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   ::selection {
     @apply bg-brand-200 text-ink-900;
@@ -78,8 +134,9 @@
     outline-offset: 2px;
   }
   dialog::backdrop {
-    background: rgb(11 17 32 / 0.55);
-    backdrop-filter: blur(3px);
+    background: rgb(11 17 32 / 0.5);
+    backdrop-filter: blur(6px);
+    animation: fade-in 0.25s ease-out both;
   }
   input[type="date"]::-webkit-calendar-picker-indicator {
     opacity: 0.6;
@@ -90,8 +147,81 @@
   }
 }
 
+/* Display type: Fraunces with optical sizing, slightly tightened. */
+@utility font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+  font-feature-settings: "lnum", "tnum";
+}
+
+/* Small-caps style section label used across pages. */
+@utility eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Premium dark surface used for hero panels (balance, auth, admin headline). */
+@utility surface-hero {
+  background-color: var(--color-ink-950);
+  background-image:
+    radial-gradient(120% 140% at 100% 0%, rgb(16 185 129 / 0.28), transparent 45%),
+    radial-gradient(90% 120% at 0% 100%, rgb(207 174 107 / 0.16), transparent 50%),
+    linear-gradient(160deg, #18213a 0%, #0b1120 70%);
+}
+
+/* A hairline that fades in from the edges, in champagne. */
+@utility hairline-gold {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(207 174 107 / 0.55), transparent);
+}
+
+/* Fine noise grain to give dark panels a tactile, printed feel. */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+/* Children enter one after another (page sections, lists of cards). */
+@utility stagger {
+  & > * {
+    animation: slide-up 0.55s var(--ease-out-expo) both;
+  }
+  & > *:nth-child(1) { animation-delay: 0ms; }
+  & > *:nth-child(2) { animation-delay: 50ms; }
+  & > *:nth-child(3) { animation-delay: 100ms; }
+  & > *:nth-child(4) { animation-delay: 150ms; }
+  & > *:nth-child(5) { animation-delay: 200ms; }
+  & > *:nth-child(6) { animation-delay: 250ms; }
+  & > *:nth-child(n + 7) { animation-delay: 300ms; }
+}
+
+/* Consistent hover lift for clickable cards. Motion only when the user allows it. */
+@utility lift {
+  transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s var(--ease-out-expo), border-color 0.2s ease;
+  &:hover {
+    box-shadow: var(--shadow-lift);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover { transform: translateY(-2px); }
+    &:active { transform: translateY(0) scale(0.995); }
+  }
+}
+
 @utility skeleton {
-  background: linear-gradient(90deg, rgb(0 0 0 / 0.05) 25%, rgb(0 0 0 / 0.09) 37%, rgb(0 0 0 / 0.05) 63%);
+  background: linear-gradient(90deg, rgb(11 17 32 / 0.05) 25%, rgb(11 17 32 / 0.09) 37%, rgb(11 17 32 / 0.05) 63%);
   background-size: 800px 100%;
   animation: var(--animate-shimmer);
 }
@@ -106,9 +236,13 @@
   scrollbar-color: var(--color-ink-300) transparent;
 }
 
+/* Respect reduced-motion: no movement, no smooth scroll, near-instant transitions. */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }

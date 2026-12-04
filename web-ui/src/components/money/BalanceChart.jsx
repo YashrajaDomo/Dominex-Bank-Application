@@ -23,7 +23,7 @@ function ChartTooltip({ active, payload }) {
   if (!active || !payload?.length) return null;
   const p = payload[0].payload;
   return (
-    <div className="rounded-xl border border-ink-100 bg-white px-3 py-2 text-xs shadow-lift dark:border-ink-700 dark:bg-ink-900">
+    <div className="rounded-xl border border-ink-900/[0.07] bg-white px-3 py-2 text-xs shadow-lift dark:border-ink-700 dark:bg-ink-900">
       <p className="text-ink-500">{p.start ? 'Before' : ''} {formatDateTime(p.t)}</p>
       <p className="mt-0.5 font-semibold tabular-nums text-ink-900 dark:text-white">{formatINR(p.balance)}</p>
       {!p.start && (

@@ -20,7 +20,7 @@ function Tile({ svc }) {
   const ok = isHealthy(svc.status);
   const latency = Number(svc.latencyMs);
   return (
-    <div className={`rounded-2xl border bg-white p-5 shadow-soft transition-colors dark:bg-ink-900 ${ok ? 'border-ink-100 dark:border-ink-800' : 'border-red-200 dark:border-red-500/40'}`}>
+    <div className={`rounded-2xl border bg-white p-5 shadow-soft transition-colors dark:bg-ink-900 ${ok ? 'border-ink-900/[0.07] dark:border-white/[0.08]' : 'border-red-200 dark:border-red-500/40'}`}>
       <div className="flex items-start justify-between gap-3">
         <span className={`flex h-10 w-10 items-center justify-center rounded-xl ${ok ? 'bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300' : 'bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-300'}`}>
           <Server className="h-5 w-5" aria-hidden />
@@ -86,7 +86,7 @@ export default function SystemStatus() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-ink-100 bg-white/70 backdrop-blur dark:border-ink-800 dark:bg-ink-900/60">
+      <header className="border-b border-ink-900/[0.07] bg-white/70 backdrop-blur dark:border-white/[0.08] dark:bg-ink-900/60">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
           <Link to="/" aria-label="Dominex Bank home">
             <Logo size="h-8 w-8" />
@@ -105,7 +105,7 @@ export default function SystemStatus() {
             <p className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-brand-600 dark:text-brand-400">
               <Activity className="h-3.5 w-3.5" /> Live
             </p>
-            <h1 className="text-3xl font-semibold tracking-tight text-ink-900 dark:text-white">System status</h1>
+            <h1 className="font-display text-[34px] font-medium text-ink-900 dark:text-white">System status</h1>
             <p className="mt-1 text-sm text-ink-500 dark:text-ink-400" aria-live="polite">
               Auto-refreshes every 10 seconds{updatedAt ? ` · last checked ${formatTime(updatedAt)}` : ''}
             </p>
