@@ -93,7 +93,7 @@ export default function AuthPage({ mode }) {
         <div className="relative my-auto max-w-md">
           <LogoMark className="mb-8 h-16 w-16 drop-shadow-2xl" />
           <h1 className="text-4xl font-semibold leading-tight tracking-tight">
-            Banking with a <span className="text-brand-400">sharper eye</span>.
+            Banking that puts you <span className="text-brand-400">in command</span>.
           </h1>
           <p className="mt-4 text-base leading-relaxed text-ink-300">
             Accounts, instant transfers and a policy-aware assistant — all in one calm, considered place.
@@ -112,7 +112,7 @@ export default function AuthPage({ mode }) {
             ))}
           </ul>
         </div>
-        <p className="relative text-xs text-ink-500">© {new Date().getFullYear()} Kestrel Bank. A demonstration banking experience.</p>
+        <p className="relative text-xs text-ink-500">© {new Date().getFullYear()} Dominex Bank. A demonstration banking experience.</p>
       </aside>
 
       {/* Form panel */}
@@ -125,7 +125,7 @@ export default function AuthPage({ mode }) {
         </div>
         <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
           <h2 className="text-2xl font-semibold tracking-tight text-ink-900 dark:text-white">
-            {isRegister ? 'Open your Kestrel account' : 'Welcome back'}
+            {isRegister ? 'Open your Dominex account' : 'Welcome back'}
           </h2>
           <p className="mt-1.5 text-sm text-ink-500 dark:text-ink-400">
             {isRegister ? 'It takes about two minutes. No paperwork.' : 'Sign in to manage your money.'}
@@ -179,7 +179,7 @@ export default function AuthPage({ mode }) {
           </form>
 
           <p className="mt-6 text-center text-sm text-ink-500 dark:text-ink-400">
-            {isRegister ? 'Already bank with us? ' : 'New to Kestrel? '}
+            {isRegister ? 'Already bank with us? ' : 'New to Dominex? '}
             <Link to={isRegister ? '/signin' : '/register'} className="font-medium text-ink-900 underline-offset-4 hover:underline dark:text-white">
               {isRegister ? 'Sign in' : 'Create an account'}
             </Link>

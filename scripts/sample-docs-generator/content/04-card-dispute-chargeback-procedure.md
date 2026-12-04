@@ -1,6 +1,6 @@
 ---
 title: Card Dispute and Chargeback Procedure
-file: kestrel-card-dispute-chargeback-procedure.txt
+file: dominex-card-dispute-chargeback-procedure.txt
 format: txt
 summary: How customers raise debit and credit card disputes, time limits, temporary credit, customer liability for unauthorised transactions, chargeback stages and escalation.
 ---
@@ -8,9 +8,9 @@ Document reference: KB-OPS-CD-009 | Version 2.4 | Effective from 15 May 2026
 
 ## 1. Purpose
 
-1.1 This Procedure explains how Kestrel Bank handles disputes raised by customers on transactions made with Kestrel debit cards and credit cards, and how the Bank pursues chargebacks with card networks (RuPay, Visa and Mastercard) on behalf of customers.
+1.1 This Procedure explains how Dominex Bank handles disputes raised by customers on transactions made with Dominex debit cards and credit cards, and how the Bank pursues chargebacks with card networks (RuPay, Visa and Mastercard) on behalf of customers.
 
-1.2 It applies to card-present transactions, online (card-not-present) transactions, ATM transactions and recurring payments set up on Kestrel cards.
+1.2 It applies to card-present transactions, online (card-not-present) transactions, ATM transactions and recurring payments set up on Dominex cards.
 
 ## 2. Types of Disputes
 
@@ -33,10 +33,10 @@ Document reference: KB-OPS-CD-009 | Version 2.4 | Effective from 15 May 2026
 
 4.1 Disputes may be raised through any of the following channels:
 
-- Kestrel mobile application: Cards > Select transaction > Raise dispute.
+- Dominex mobile application: Cards > Select transaction > Raise dispute.
 - 24x7 phone banking: 1800-209-4646.
-- Email: carddisputes@kestrelbank.example, from the registered email address.
-- Any Kestrel Bank branch, using the Card Dispute Form KB-CD-07.
+- Email: carddisputes@dominexbank.example, from the registered email address.
+- Any Dominex Bank branch, using the Card Dispute Form KB-CD-07.
 
 4.2 On receipt of a dispute, the Bank will issue a dispute reference number beginning with "KDR-" by SMS within 24 hours. This reference number must be quoted in all further communication.
 
@@ -116,7 +116,7 @@ Document reference: KB-OPS-CD-009 | Version 2.4 | Effective from 15 May 2026
 
 ## 11. Escalation
 
-11.1 If the customer is not satisfied with the resolution, or receives no response within 30 days of raising the dispute, the matter may be escalated to the Grievance Redressal Officer at grievance.cards@kestrelbank.example.
+11.1 If the customer is not satisfied with the resolution, or receives no response within 30 days of raising the dispute, the matter may be escalated to the Grievance Redressal Officer at grievance.cards@dominexbank.example.
 
 11.2 If the complaint remains unresolved 30 days after escalation, or the customer is dissatisfied with the reply, the customer may approach the Reserve Bank - Integrated Ombudsman Scheme through the RBI Complaint Management System.
 

@@ -1,4 +1,4 @@
-# 01 · Generative AI use cases for Kestrel Bank
+# 01 · Generative AI use cases for Dominex Bank
 
 Generative AI is useful where customers need **language**: explaining long policy documents, translating account
 data into plain words, drafting. It is risky wherever an answer must be **exact, authorised or binding**. We pick

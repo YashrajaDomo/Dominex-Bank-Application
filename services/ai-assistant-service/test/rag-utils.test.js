@@ -41,7 +41,7 @@ test('all prompt templates parse; v3 has few-shot examples and the grounding rul
   const v3 = prompts.load('rag-answer', 3);
   assert.ok(v3.examples.length >= 4);
   assert.match(v3.system, /Answer ONLY from the provided context/);
-  const msgs = prompts.build(v3, { context: 'CTX', question: 'Q?', canary: 'K-1', bank: 'Kestrel Bank' });
+  const msgs = prompts.build(v3, { context: 'CTX', question: 'Q?', canary: 'K-1', bank: 'Dominex Bank' });
   assert.equal(msgs[0].role, 'system');
   assert.match(msgs[0].content, /K-1/);
   assert.equal(msgs.at(-1).content.includes('Q?'), true);

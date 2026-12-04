@@ -1,4 +1,4 @@
-# Kestrel Bank — complete local deployment.  Start everything with:   docker compose up -d --build
+# Dominex Bank — complete local deployment.  Start everything with:   docker compose up -d --build
 # Each microservice owns its own database container (no shared database).
 
 x-node-service: &node-service
@@ -90,7 +90,7 @@ services:
       RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD:-bank-local-only}@rabbitmq:5672
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
       JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-2h}
-      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@kestrelbank.example}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@dominexbank.example}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
     depends_on:
       auth-db: { condition: service_healthy }

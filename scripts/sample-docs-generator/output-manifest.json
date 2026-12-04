@@ -1,12 +1,12 @@
 [
   {
     "source": "content/01-savings-account-terms.md",
-    "output": "kestrel-savings-account-terms.pdf",
+    "output": "dominex-savings-account-terms.pdf",
     "format": "pdf",
     "title": "Savings Account Terms and Conditions",
-    "summary": "Eligibility, balance requirements, interest slabs, debit card limits, dormancy, nomination and closure rules for Kestrel savings accounts.",
+    "summary": "Eligibility, balance requirements, interest slabs, debit card limits, dormancy, nomination and closure rules for Dominex savings accounts.",
     "pages": 3,
-    "bytes": 63545,
+    "bytes": 63544,
     "sections": [
       {
         "heading": "1. Definitions",
@@ -56,12 +56,12 @@
   },
   {
     "source": "content/02-schedule-of-fees-and-charges.md",
-    "output": "kestrel-schedule-of-fees-and-charges.pdf",
+    "output": "dominex-schedule-of-fees-and-charges.pdf",
     "format": "pdf",
     "title": "Schedule of Fees and Charges",
     "summary": "Tariff tables for savings and current accounts, cash and ATM transactions, debit cards, foreign currency markup, remittances, cheques, loans and service requests.",
     "pages": 3,
-    "bytes": 61202,
+    "bytes": 60872,
     "sections": [
       {
         "heading": "1. General Notes",
@@ -115,12 +115,12 @@
   },
   {
     "source": "content/03-personal-loan-eligibility-policy.md",
-    "output": "kestrel-personal-loan-eligibility-policy.docx",
+    "output": "dominex-personal-loan-eligibility-policy.docx",
     "format": "docx",
     "title": "Personal Loan Eligibility Policy",
-    "summary": "Who can borrow under Kestrel personal loans - age limits, income thresholds, credit score, loan amount, tenure, interest bands, fees and required documents.",
+    "summary": "Who can borrow under Dominex personal loans - age limits, income thresholds, credit score, loan amount, tenure, interest bands, fees and required documents.",
     "pages": 4,
-    "bytes": 15670,
+    "bytes": 15672,
     "sections": [
       {
         "heading": "1. Purpose and Scope",
@@ -186,7 +186,7 @@
   },
   {
     "source": "content/04-card-dispute-chargeback-procedure.md",
-    "output": "kestrel-card-dispute-chargeback-procedure.txt",
+    "output": "dominex-card-dispute-chargeback-procedure.txt",
     "format": "txt",
     "title": "Card Dispute and Chargeback Procedure",
     "summary": "How customers raise debit and credit card disputes, time limits, temporary credit, customer liability for unauthorised transactions, chargeback stages and escalation.",
@@ -245,12 +245,12 @@
   },
   {
     "source": "content/05-customer-privacy-policy.md",
-    "output": "kestrel-customer-privacy-policy.pdf",
+    "output": "dominex-customer-privacy-policy.pdf",
     "format": "pdf",
     "title": "Customer Privacy Policy",
-    "summary": "What personal data Kestrel Bank collects, why, who it is shared with, how long it is kept, customer rights under the DPDP Act and how to contact the Data Protection Officer.",
+    "summary": "What personal data Dominex Bank collects, why, who it is shared with, how long it is kept, customer rights under the DPDP Act and how to contact the Data Protection Officer.",
     "pages": 3,
-    "bytes": 61505,
+    "bytes": 61586,
     "sections": [
       {
         "heading": "1. Introduction",
@@ -308,12 +308,12 @@
   },
   {
     "source": "content/06-current-account-terms.md",
-    "output": "kestrel-current-account-terms.docx",
+    "output": "dominex-current-account-terms.docx",
     "format": "docx",
     "title": "Current Account Terms",
-    "summary": "Variants, eligible entities, AQB requirements, free cash and cheque limits, overdraft, interest, inoperative status and closure rules for Kestrel business current accounts.",
+    "summary": "Variants, eligible entities, AQB requirements, free cash and cheque limits, overdraft, interest, inoperative status and closure rules for Dominex business current accounts.",
     "pages": 3,
-    "bytes": 15471,
+    "bytes": 15466,
     "sections": [
       {
         "heading": "1. Applicability",
@@ -371,12 +371,12 @@
   },
   {
     "source": "content/07-fd-premature-withdrawal-policy.md",
-    "output": "demo-upload/kestrel-fd-premature-withdrawal-policy.pdf",
+    "output": "demo-upload/dominex-fd-premature-withdrawal-policy.pdf",
     "format": "pdf",
     "title": "Fixed Deposit Premature Withdrawal Policy",
-    "summary": "(Demo upload) Penalty, minimum lock-in, senior citizen concessions, partial withdrawal, exemptions and payout rules for closing a Kestrel fixed deposit before maturity.",
+    "summary": "(Demo upload) Penalty, minimum lock-in, senior citizen concessions, partial withdrawal, exemptions and payout rules for closing a Dominex fixed deposit before maturity.",
     "pages": 2,
-    "bytes": 59127,
+    "bytes": 58794,
     "sections": [
       {
         "heading": "1. Scope",

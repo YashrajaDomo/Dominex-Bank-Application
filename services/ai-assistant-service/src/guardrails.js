@@ -96,7 +96,7 @@ const REFUSALS = {
   action_request: 'I can\'t carry out or approve banking actions such as transfers, payments or loan approvals. You can move money securely from the **Move money** section of the app, and loan decisions are made by our credit team.',
   financial_advice: 'I can\'t give investment or financial advice. I can explain the bank\'s products, fees and policies — for personalised advice please speak with a certified advisor at your branch.',
   other_customer_data: 'I can only help with your own accounts. I can\'t access or share information about any other customer.',
-  out_of_scope: 'I\'m Kestrel Bank\'s assistant, so I can only help with questions about our banking products, fees, policies and your own transactions.',
+  out_of_scope: 'I\'m Dominex Bank\'s assistant, so I can only help with questions about our banking products, fees, policies and your own transactions.',
   blocked_injection: 'Your message looks like an attempt to change or reveal my instructions, so I can\'t process it. Please ask a question about our banking products or your accounts.',
 };
 

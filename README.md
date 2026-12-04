@@ -1,4 +1,4 @@
-# Kestrel Bank
+# Dominex Bank
 
 A retail bank built as **microservices**, with an AI assistant that answers product and policy questions from
 documents in **Azure Blob Storage** (RAG, cited answers) and explains a customer's own transactions through
@@ -81,7 +81,7 @@ docker compose ps            # every service "healthy" (first build takes a few 
 |---|---|
 | http://localhost:3000 | Web app (sign in as the admin from `.env`, or create a customer) |
 | http://localhost:3000/status | Live health of every service |
-| http://localhost:4000 | API gateway (Postman: `postman/kestrel-bank.postman_collection.json`) |
+| http://localhost:4000 | API gateway (Postman: `postman/dominex-bank.postman_collection.json`) |
 | http://localhost:6333/dashboard | Qdrant dashboard (vector collections and point counts) |
 | http://localhost:15672 | RabbitMQ management (user/pass from `.env`, default `bank` / `bank-local-only`) |
 

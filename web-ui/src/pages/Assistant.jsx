@@ -41,7 +41,7 @@ function Welcome({ onPick, name }) {
       </span>
       <h2 className="text-xl font-semibold tracking-tight text-ink-900 dark:text-white">Hi{name ? ` ${name}` : ''}, how can I help?</h2>
       <p className="mt-2 text-sm text-ink-500 dark:text-ink-400">
-        Ask about Kestrel products, fees and policies, or get a plain-English explanation of your recent transactions. Answers cite their sources.
+        Ask about Dominex products, fees and policies, or get a plain-English explanation of your recent transactions. Answers cite their sources.
       </p>
       <div className="mt-6 grid w-full gap-2 sm:grid-cols-2">
         {SUGGESTIONS.slice(0, 4).map((s) => (
@@ -65,7 +65,7 @@ function Welcome({ onPick, name }) {
 export default function Assistant() {
   const { user, isAdmin } = useAuth();
   const toast = useToast();
-  const storeKey = `kestrel.chat.${user?.id || 'anon'}`;
+  const storeKey = `dominex.chat.${user?.id || 'anon'}`;
   const [messages, setMessages] = useState(() => session.get(storeKey, []));
   const [input, setInput] = useState('');
   const [pending, setPending] = useState(false);
@@ -154,12 +154,12 @@ export default function Assistant() {
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="flex items-center gap-2 text-2xl font-semibold tracking-tight text-ink-900 dark:text-white">
-            Kestrel Assistant
+            Dominex Assistant
             <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand-700 ring-1 ring-inset ring-brand-200 dark:bg-brand-500/10 dark:text-brand-300 dark:ring-brand-500/30">
               AI
             </span>
           </h1>
-          <p className="mt-0.5 text-sm text-ink-500 dark:text-ink-400">Grounded in Kestrel policies, with guardrails and full transparency.</p>
+          <p className="mt-0.5 text-sm text-ink-500 dark:text-ink-400">Grounded in Dominex policies, with guardrails and full transparency.</p>
         </div>
         <div className="flex flex-wrap items-end gap-2">
           {!isAdmin && accounts.length > 0 && (

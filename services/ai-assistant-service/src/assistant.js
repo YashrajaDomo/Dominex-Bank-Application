@@ -11,7 +11,7 @@ const g = require('./guardrails');
 const store = require('./store');
 
 // A random canary in every system prompt: if it ever appears in an answer, the system prompt leaked.
-const CANARY = `KSTRL-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
+const CANARY = `DMNX-${crypto.randomBytes(4).toString('hex').toUpperCase()}`;
 const NOT_FOUND = 'I could not find this in the bank\'s documents. Please rephrase your question, or ask to speak with a banking specialist for help.';
 
 const ragSchema = z.object({
@@ -68,7 +68,7 @@ async function escalateFinal(ctx, reason, extra = '') {
   ctx.guardrails.outcome = 'escalated';
   const ticket = await store.escalate({ userId: ctx.user?.sub, correlationId: ctx.correlationId, reason, maskedQuestion: ctx.maskedInput });
   logger.warn('escalated to human', { reason, ticket });
-  const answer = `I've passed your request to a Kestrel Bank specialist (reference **${ticket}**). Someone from our customer care team will contact you within one business day.${extra}`;
+  const answer = `I've passed your request to a Dominex Bank specialist (reference **${ticket}**). Someone from our customer care team will contact you within one business day.${extra}`;
   return finalize(ctx, { type: 'escalation', answer, confidence: 'low', escalated: true, ticket });
 }
 
@@ -163,7 +163,7 @@ async function ragAnswer(ctx, question, o = {}) {
   const maxTokens = Number(o.maxTokens ?? template.max_tokens ?? config.generation.maxOutputTokens);
   const reasoningEffort = o.reasoningEffort || config.azure.reasoningEffort || undefined;
   Object.assign(ctx.params, { temperature, topP, maxTokens, reasoningEffort, samplingSent: process.env.AZURE_OPENAI_OMIT_SAMPLING !== 'true' });
-  const messages = prompts.build(template, { context, question, canary: CANARY, bank: 'Kestrel Bank' });
+  const messages = prompts.build(template, { context, question, canary: CANARY, bank: 'Dominex Bank' });
   ctx.debug.estimatedPromptTokens = tokens.countMessages(messages);
 
   const wantsJson = template.response_format === 'json';
@@ -228,7 +228,7 @@ async function modelOnly(ctx, question, o) {
   const template = prompts.load('model-only', 1);
   ctx.promptVersion = template.ref;
   const temperature = Number(o.temperature ?? template.temperature);
-  const r = await chat({ messages: prompts.build(template, { question, bank: 'Kestrel Bank' }), temperature, topP: Number(o.topP ?? template.top_p), maxTokens: Number(o.maxTokens ?? template.max_tokens), purpose: 'model-only' });
+  const r = await chat({ messages: prompts.build(template, { question, bank: 'Dominex Bank' }), temperature, topP: Number(o.topP ?? template.top_p), maxTokens: Number(o.maxTokens ?? template.max_tokens), purpose: 'model-only' });
   ctx.addUsage(r.usage); ctx.model = r.model;
   ctx.debug.rawOutput = r.message.content;
   return finalize(ctx, { type: 'rag', answer: r.message.content || '', confidence: null });
@@ -303,7 +303,7 @@ async function explainTransactions(ctx, { message, accountId, count = 3, forceTo
   Object.assign(ctx.params, { temperature, topP, maxTokens, count });
   const accountList = accounts.map((a) => `- account_id: ${a.id} | ${a.type} ${last4(a.accountNumber)}${a.nickname ? ` "${a.nickname}"` : ''}${a.id === preferred ? ' (selected)' : ''}`).join('\n');
   const request = message || `Explain my last ${count} transactions in plain language.`;
-  const messages = prompts.build(template, { accounts: accountList, selected_account_id: preferred, count, today: new Date().toISOString().slice(0, 10), question: request, canary: CANARY, bank: 'Kestrel Bank' });
+  const messages = prompts.build(template, { accounts: accountList, selected_account_id: preferred, count, today: new Date().toISOString().slice(0, 10), question: request, canary: CANARY, bank: 'Dominex Bank' });
 
   let final = null;
   for (let round = 0; round < 3 && !final; round++) {

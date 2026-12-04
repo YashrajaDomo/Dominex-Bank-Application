@@ -1,15 +1,15 @@
 ---
 title: Fixed Deposit Premature Withdrawal Policy
-file: kestrel-fd-premature-withdrawal-policy.pdf
+file: dominex-fd-premature-withdrawal-policy.pdf
 format: pdf
 dir: demo-upload
-summary: (Demo upload) Penalty, minimum lock-in, senior citizen concessions, partial withdrawal, exemptions and payout rules for closing a Kestrel fixed deposit before maturity.
+summary: (Demo upload) Penalty, minimum lock-in, senior citizen concessions, partial withdrawal, exemptions and payout rules for closing a Dominex fixed deposit before maturity.
 ---
 Document reference: KB-DEP-FD-017 | Version 1.4 | Effective from 1 October 2026
 
 ## 1. Scope
 
-1.1 This Policy governs the premature withdrawal (closure before maturity) of term deposits held with Kestrel Bank under the "Kestrel Fixed Deposit", "Kestrel Monthly Income Deposit" and "Kestrel Cumulative Deposit" schemes.
+1.1 This Policy governs the premature withdrawal (closure before maturity) of term deposits held with Dominex Bank under the "Dominex Fixed Deposit", "Dominex Monthly Income Deposit" and "Dominex Cumulative Deposit" schemes.
 
 1.2 It applies to resident individuals, Hindu Undivided Families, sole proprietors and non-individual depositors. Deposits of Non-Resident (NRE and NRO) customers are governed by a separate policy.
 
@@ -33,7 +33,7 @@ Document reference: KB-DEP-FD-017 | Version 1.4 | Effective from 1 October 2026
 | Bulk deposits of ₹3 crore and above | 1.65% |
 | Senior citizens (aged 60 to 79 years) | 0.40% |
 | Super senior citizens (aged 80 years and above) | Nil |
-| Kestrel staff and retired staff | 0.50% |
+| Dominex staff and retired staff | 0.50% |
 
 3.3 Where the applicable rate after deducting the penalty would be less than zero, interest is paid at 0%. The Bank will never deduct the penalty from the principal amount.
 
@@ -57,7 +57,7 @@ Document reference: KB-DEP-FD-017 | Version 1.4 | Effective from 1 October 2026
 
 ## 6. Partial Withdrawal
 
-6.1 Partial premature withdrawal is permitted only on "Kestrel FlexiDeposit" accounts, in multiples of ₹5,000.
+6.1 Partial premature withdrawal is permitted only on "Dominex FlexiDeposit" accounts, in multiples of ₹5,000.
 
 6.2 The balance remaining in the deposit after a partial withdrawal must be at least ₹25,000. A maximum of three (3) partial withdrawals is allowed during the tenure of each deposit.
 
@@ -68,7 +68,7 @@ Document reference: KB-DEP-FD-017 | Version 1.4 | Effective from 1 October 2026
 7.1 No penalty is levied in the following cases:
 
 - Death of the depositor: the deposit may be closed by the nominee, surviving joint holder or legal heir at any time, and interest is paid at the applicable rate for the completed period without penalty.
-- Reinvestment: the deposit is closed and the full proceeds are reinvested with Kestrel Bank in a new fixed deposit for a tenure longer than the remaining tenure of the original deposit, and the reinvestment is made on the same day.
+- Reinvestment: the deposit is closed and the full proceeds are reinvested with Dominex Bank in a new fixed deposit for a tenure longer than the remaining tenure of the original deposit, and the reinvestment is made on the same day.
 - Bank-initiated closure: the deposit is closed by the Bank due to regulatory or legal orders, such as an attachment order from a court or tax authority.
 
 7.2 Nominee claims on death of the depositor are settled within 15 days of receipt of the death certificate, nominee identification and claim form.
@@ -81,7 +81,7 @@ Document reference: KB-DEP-FD-017 | Version 1.4 | Effective from 1 October 2026
 
 ## 9. Loan or Overdraft as an Alternative
 
-9.1 Before closing a deposit prematurely, depositors may consider a loan or overdraft against the deposit. Kestrel Bank lends up to 85% of the deposit value (principal plus accrued interest) at the deposit rate plus 1.80% per annum, with no processing fee.
+9.1 Before closing a deposit prematurely, depositors may consider a loan or overdraft against the deposit. Dominex Bank lends up to 85% of the deposit value (principal plus accrued interest) at the deposit rate plus 1.80% per annum, with no processing fee.
 
 ## 10. How to Request Premature Withdrawal
 

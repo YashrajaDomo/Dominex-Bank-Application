@@ -36,7 +36,7 @@ export default function MoveMoney() {
 
   return (
     <>
-      <PageHeader title="Move money" description="Deposit, withdraw or send money instantly to any Kestrel account." />
+      <PageHeader title="Move money" description="Deposit, withdraw or send money instantly to any Dominex account." />
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
         <Card>
           <Tabs tabs={TABS} value={tab} onChange={setTab} label="Payment type" className="mb-6 w-full sm:w-auto" />

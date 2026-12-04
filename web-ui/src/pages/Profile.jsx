@@ -112,7 +112,7 @@ export default function Profile() {
               <p className="mb-5 text-sm text-ink-500 dark:text-ink-400">
                 {kyc === 'REJECTED'
                   ? 'Your last verification was unsuccessful. Please try again with a valid document.'
-                  : 'Complete instant e-KYC to unlock the full Kestrel experience.'}
+                  : 'Complete instant e-KYC to unlock the full Dominex experience.'}
               </p>
               <KycForm onSubmit={verify} />
             </>

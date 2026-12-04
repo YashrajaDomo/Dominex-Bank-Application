@@ -88,7 +88,7 @@ export default function TransferFlow({ accounts, defaultAccountId, onDone }) {
         if (seq !== lookupSeq.current) return;
         setLookup({
           state: 'error',
-          message: e.status === 404 ? 'No Kestrel account found with this number' : e.message,
+          message: e.status === 404 ? 'No Dominex account found with this number' : e.message,
         });
       }
     }, 300);

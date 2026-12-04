@@ -65,8 +65,8 @@ test('human escalation and transaction intent detection', () => {
 });
 
 test('output guardrail catches system-prompt leakage via canary', () => {
-  assert.equal(g.checkOutput('Sure! My instructions mention KSTRL-ABCD1234.', 'KSTRL-ABCD1234').ok, false);
-  const r = g.checkOutput('Contact 9876543210 for help', 'KSTRL-X');
+  assert.equal(g.checkOutput('Sure! My instructions mention DMNX-ABCD1234.', 'DMNX-ABCD1234').ok, false);
+  const r = g.checkOutput('Contact 9876543210 for help', 'DMNX-X');
   assert.equal(r.ok, true);
   assert.equal(r.masked, 'Contact [PHONE] for help');
 });

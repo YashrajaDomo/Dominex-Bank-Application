@@ -88,7 +88,7 @@ export default function SystemStatus() {
     <div className="min-h-screen">
       <header className="border-b border-ink-100 bg-white/70 backdrop-blur dark:border-ink-800 dark:bg-ink-900/60">
         <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-5">
-          <Link to="/" aria-label="Kestrel Bank home">
+          <Link to="/" aria-label="Dominex Bank home">
             <Logo size="h-8 w-8" />
           </Link>
           <div className="flex items-center gap-1">

@@ -1,6 +1,6 @@
 # Sample document generator
 
-This generator renders the Kestrel Bank demo policy documents into `../../sample-docs` as PDF, DOCX and TXT files.
+This generator renders the Dominex Bank demo policy documents into `../../sample-docs` as PDF, DOCX and TXT files.
 
 ## Regenerate
 
@@ -21,7 +21,7 @@ The content lives in `content/*.md`, one file per document:
 ```markdown
 ---
 title: Savings Account Terms and Conditions
-file: kestrel-savings-account-terms.pdf     # output file name
+file: dominex-savings-account-terms.pdf     # output file name
 format: pdf                                 # pdf | docx | txt
 dir: demo-upload                            # optional sub-folder of sample-docs
 summary: One-line summary
@@ -46,7 +46,7 @@ Intro paragraph.
 
 ## Rendering details
 
-- **PDF** (pdfkit): A4 pages with a "Kestrel Bank" and document title header, and a "Page N" footer. The rupee sign (₹) needs a TrueType font. The script uses Arial from `C:/Windows/Fonts`, or DejaVu Sans on Linux and macOS. Set `KESTREL_FONT_DIR` to use another folder. If no suitable font is found, the PDFs are rendered in Helvetica with `Rs.` in place of ₹.
+- **PDF** (pdfkit): A4 pages with a "Dominex Bank" and document title header, and a "Page N" footer. The rupee sign (₹) needs a TrueType font. The script uses Arial from `C:/Windows/Fonts`, or DejaVu Sans on Linux and macOS. Set `DOMINEX_FONT_DIR` to use another folder. If no suitable font is found, the PDFs are rendered in Helvetica with `Rs.` in place of ₹.
 - **DOCX** (docx): Calibri 10 pt, a header with the bank name and title, a `Page N` footer field, and real page breaks between pages.
 - **TXT**: UTF-8 plain text with `=== Page N ===` markers at the start of each page.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Kestrel Bank sample document generator.
+ * Dominex Bank sample document generator.
  *
  * Reads the Markdown sources in ./content and renders each one into the format
  * named in its front matter (pdf, docx or txt) under ../../sample-docs.
@@ -22,7 +22,7 @@ const docx = require('docx');
 const CONTENT_DIR = path.join(__dirname, 'content');
 const OUT_DIR = path.resolve(__dirname, '..', '..', 'sample-docs');
 const MANIFEST = path.join(__dirname, 'output-manifest.json');
-const BANK = 'Kestrel Bank';
+const BANK = 'Dominex Bank';
 const PAGEBREAK = '<!-- pagebreak -->';
 
 // ---------------------------------------------------------------------------
@@ -80,7 +80,7 @@ const rowText = (cells) => cells.join('  |  ');
 // ---------------------------------------------------------------------------
 
 function pickFonts() {
-  const dir = process.env.KESTREL_FONT_DIR || 'C:/Windows/Fonts';
+  const dir = process.env.DOMINEX_FONT_DIR || 'C:/Windows/Fonts';
   const candidates = [
     ['arial.ttf', 'arialbd.ttf'],
     ['DejaVuSans.ttf', 'DejaVuSans-Bold.ttf'],
@@ -112,14 +112,14 @@ function renderPdf(meta, pages, outPath, fonts) {
     let overflowed = false;
     let currentLogical = 0;
     doc.on('pageAdded', () => {
-      if (!doc._kestrelExplicit) overflowed = true;
+      if (!doc._dominexExplicit) overflowed = true;
     });
 
     pages.forEach((blocks, i) => {
       if (i > 0) {
-        doc._kestrelExplicit = true;
+        doc._dominexExplicit = true;
         doc.addPage();
-        doc._kestrelExplicit = false;
+        doc._dominexExplicit = false;
       }
       currentLogical = i + 1;
       if (i === 0) {

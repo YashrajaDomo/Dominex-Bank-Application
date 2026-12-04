@@ -29,8 +29,22 @@ passages, requiring citations, and refusing when retrieval finds nothing turns "
 | Transaction explanation (`transaction-explainer@1`) | **0.3** | 0.9 | 450 | Data comes from the tool, so wording can be a little more natural without risking facts. |
 | Model-only baseline (`model-only@1`, experiments only) | 0.1 | 0.9 | 500 | Same settings as RAG, so E5 changes only the grounding variable. |
 
-Newer reasoning models reject `max_tokens` / `temperature`. The client detects that error and adapts
-(`max_completion_tokens`, model-default sampling) and logs a warning, so a deployment change needs no code change.
+The table shows the values the templates declare. They apply as written to classic chat models (GPT-4o / 4.1 family).
+
+### Our deployment: gpt-5-nano (a reasoning model)
+
+gpt-5-nano works differently, and the configuration reflects that:
+
+| Parameter | gpt-5-nano behaviour | Our setting |
+|---|---|---|
+| `temperature`, `top_p` | **Not supported**: the model always uses its default sampling. Sending them returns a 400 error | `AZURE_OPENAI_OMIT_SAMPLING=true`: the client leaves them out. Template values are kept for portability to classic models |
+| `max_tokens` | Replaced by **`max_completion_tokens`**, which counts the model's hidden **reasoning tokens** *plus* the visible answer | `AZURE_OPENAI_USE_MAX_COMPLETION_TOKENS=true` and a floor of `AZURE_OPENAI_MIN_COMPLETION_TOKENS=2000`, so reasoning cannot exhaust the budget and leave an empty answer (the client logs a warning if that happens) |
+| `reasoning_effort` | `minimal` · `low` · `medium` · `high`: how much the model "thinks" before answering. More effort costs more reasoning tokens (billed as output) and adds latency | `AZURE_OPENAI_REASONING_EFFORT`, chosen by experiment E2 (which compares effort levels, because temperature cannot vary on this model) |
+
+Reasoning tokens are billed but invisible. The client logs `reasoningTokens` (from
+`usage.completion_tokens_details.reasoning_tokens`) for every call, so their cost is part of the token analysis.
+If the deployment changes back to a classic model, setting the two flags to `false` restores temperature, top_p and
+`max_tokens` with no code change. The client also detects these errors at runtime and adapts automatically.
 
 ## Cost per 1,000 questions
 

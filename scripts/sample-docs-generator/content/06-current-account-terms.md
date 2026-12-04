@@ -1,29 +1,29 @@
 ---
 title: Current Account Terms
-file: kestrel-current-account-terms.docx
+file: dominex-current-account-terms.docx
 format: docx
-summary: Variants, eligible entities, AQB requirements, free cash and cheque limits, overdraft, interest, inoperative status and closure rules for Kestrel business current accounts.
+summary: Variants, eligible entities, AQB requirements, free cash and cheque limits, overdraft, interest, inoperative status and closure rules for Dominex business current accounts.
 ---
 Document reference: KB-BB-CA-006 | Version 5.0 | Effective from 1 August 2026
 
 ## 1. Applicability
 
-1.1 These Terms apply to all current accounts opened with Kestrel Bank by individuals, sole proprietorships, partnership firms, limited liability partnerships (LLPs), private and public limited companies, trusts, societies and associations.
+1.1 These Terms apply to all current accounts opened with Dominex Bank by individuals, sole proprietorships, partnership firms, limited liability partnerships (LLPs), private and public limited companies, trusts, societies and associations.
 
 1.2 These Terms must be read together with the Schedule of Fees and Charges, the account opening form and any product-specific feature sheet. In case of conflict, the Schedule of Fees and Charges prevails on matters of charges.
 
 ## 2. Account Variants
 
-2.1 Kestrel Bank offers the following current account variants:
+2.1 Dominex Bank offers the following current account variants:
 
 | Variant | Required Average Quarterly Balance (AQB) | Free cash deposit per month | Free cheque leaves per month |
 |---|---|---|---|
 | Business Classic | ₹25,000 | Up to ₹3,00,000 or 30 transactions, whichever is earlier | 50 |
 | Business Plus | ₹1,00,000 | Up to ₹12,00,000 or 60 transactions | 100 |
 | Business Elite | ₹5,00,000 | Up to ₹40,00,000, no transaction limit | Unlimited |
-| Kestrel Startup | Nil for the first 18 months, then ₹25,000 | Up to ₹5,00,000 | 50 |
+| Dominex Startup | Nil for the first 18 months, then ₹25,000 | Up to ₹5,00,000 | 50 |
 
-2.2 The Kestrel Startup variant is available only to entities recognised as startups by the Department for Promotion of Industry and Internal Trade (DPIIT) and incorporated less than five (5) years before the date of account opening. After 18 months the account is automatically converted to Business Classic unless the customer selects another variant.
+2.2 The Dominex Startup variant is available only to entities recognised as startups by the Department for Promotion of Industry and Internal Trade (DPIIT) and incorporated less than five (5) years before the date of account opening. After 18 months the account is automatically converted to Business Classic unless the customer selects another variant.
 
 2.3 Average Quarterly Balance means the sum of the end-of-day balances for each day of a calendar quarter divided by the number of days in that quarter. Non-maintenance charges, where applicable, are levied once per quarter as per the Schedule of Fees and Charges.
 
@@ -39,7 +39,7 @@ Document reference: KB-BB-CA-006 | Version 5.0 | Effective from 1 August 2026
 
 3.2 Beneficial owners holding more than 10% of a company, or more than 15% of a partnership firm or trust, must be identified and their KYC obtained.
 
-3.3 In accordance with RBI directions, a current account will not be opened for a borrower whose aggregate exposure from the banking system is ₹5 crore or more unless Kestrel Bank has at least 10% of that exposure, or the account is permitted as a collection account.
+3.3 In accordance with RBI directions, a current account will not be opened for a borrower whose aggregate exposure from the banking system is ₹5 crore or more unless Dominex Bank has at least 10% of that exposure, or the account is permitted as a collection account.
 
 <!-- pagebreak -->
 
@@ -65,13 +65,13 @@ Document reference: KB-BB-CA-006 | Version 5.0 | Effective from 1 August 2026
 
 ## 6. Digital and Cash Management Services
 
-6.1 Current account customers have access to Kestrel Business Net, the Bank's corporate internet banking platform, with maker-checker controls and up to 10 user IDs per entity.
+6.1 Current account customers have access to Dominex Business Net, the Bank's corporate internet banking platform, with maker-checker controls and up to 10 user IDs per entity.
 
 6.2 Bulk payments through file upload are supported for salary, vendor and statutory payments. The maximum limit for a single bulk upload file is 5,000 records.
 
 6.3 Business Plus and Business Elite customers may obtain a point-of-sale terminal or UPI QR collection, with settlement to the current account on a T+1 basis. Business Elite customers receive same-day settlement for card collections received before 6:00 pm.
 
-6.4 Account statements are available daily through Kestrel Business Net and monthly by email, free of charge. MT940 statements for accounting system integration are available for Business Elite accounts.
+6.4 Account statements are available daily through Dominex Business Net and monthly by email, free of charge. MT940 statements for accounting system integration are available for Business Elite accounts.
 
 ## 7. Charges
 
@@ -109,7 +109,7 @@ Document reference: KB-BB-CA-006 | Version 5.0 | Effective from 1 August 2026
 
 ## 12. Grievance Redressal
 
-12.1 Business customers may raise complaints with their Relationship Manager, at any branch, through the dedicated business helpline 1800-209-7272, or by email to business.care@kestrelbank.example.
+12.1 Business customers may raise complaints with their Relationship Manager, at any branch, through the dedicated business helpline 1800-209-7272, or by email to business.care@dominexbank.example.
 
 12.2 Complaints not resolved within 21 days may be escalated to the Principal Nodal Officer. Thereafter, eligible customers may approach the Reserve Bank - Integrated Ombudsman Scheme.
 

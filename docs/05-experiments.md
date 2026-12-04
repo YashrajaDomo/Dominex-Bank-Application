@@ -24,7 +24,7 @@
 | # | Variable | Values | Measures |
 |---|---|---|---|
 | E1 | Prompt design | v1 plain · v2 structured · v3 structured + few-shot | accuracy, format compliance, tokens |
-| E2 | Temperature | 0.0 · 0.3 · 0.7 · 1.0 (3 questions × 5 repeats) | consistency, distinct answers, accuracy |
+| E2 | Temperature — or **reasoning effort** for gpt-5 models, which ignore temperature | 0.0 · 0.3 · 0.7 · 1.0, or minimal · low · medium (3 questions × 5 repeats) | consistency, distinct answers, accuracy, tokens, latency |
 | E3 | Chunk size | 300/40 · 600/80 · 1000/130 tokens (separate collections) | retrieval hit rate, accuracy, chunks, tokens |
 | E4 | Top-k | 2 · 4 · 8 | accuracy vs tokens vs latency |
 | E5 | Grounding | RAG vs model-only | unsupported statements, accuracy |
@@ -53,7 +53,7 @@ it, e.g. "top-k 4: same accuracy as 8 at 40 % fewer tokens (E4)". Then copy the 
 | Setting | Final value | Evidence |
 |---|---|---|
 | Prompt version | | E1 |
-| Temperature (policy Q&A) | | E2 |
+| Reasoning effort (gpt-5-nano; temperature not supported) | | E2 |
 | Chunk size / overlap | | E3 |
 | Top-k | | E4 |
 | Similarity threshold | | E6 |

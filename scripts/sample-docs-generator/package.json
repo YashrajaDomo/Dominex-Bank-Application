@@ -1,8 +1,8 @@
 {
-  "name": "kestrel-sample-docs-generator",
+  "name": "dominex-sample-docs-generator",
   "version": "1.0.0",
   "private": true,
-  "description": "Renders the Kestrel Bank sample policy documents (PDF, DOCX, TXT) from Markdown sources.",
+  "description": "Renders the Dominex Bank sample policy documents (PDF, DOCX, TXT) from Markdown sources.",
   "main": "generate.js",
   "scripts": {
     "generate": "node generate.js"

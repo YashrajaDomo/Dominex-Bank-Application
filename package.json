@@ -1,7 +1,7 @@
 {
-  "name": "kestrel-bank",
+  "name": "dominex-bank",
   "private": true,
-  "description": "Kestrel Bank — microservices retail bank with an Azure OpenAI RAG assistant",
+  "description": "Dominex Bank — microservices retail bank with an Azure OpenAI RAG assistant",
   "scripts": {
     "up": "docker compose up -d --build",
     "down": "docker compose down",

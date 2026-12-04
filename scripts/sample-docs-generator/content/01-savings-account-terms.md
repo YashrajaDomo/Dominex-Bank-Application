@@ -1,16 +1,16 @@
 ---
 title: Savings Account Terms and Conditions
-file: kestrel-savings-account-terms.pdf
+file: dominex-savings-account-terms.pdf
 format: pdf
-summary: Eligibility, balance requirements, interest slabs, debit card limits, dormancy, nomination and closure rules for Kestrel savings accounts.
+summary: Eligibility, balance requirements, interest slabs, debit card limits, dormancy, nomination and closure rules for Dominex savings accounts.
 ---
 Document reference: KB-RET-SA-011 | Version 6.3 | Effective from 1 July 2026
 
-These Terms and Conditions govern every savings account opened with Kestrel Bank Limited ("the Bank", "Kestrel Bank"), a banking company with its registered office at Kestrel House, Bandra Kurla Complex, Mumbai 400051. By opening or continuing to operate a savings account, the account holder agrees to be bound by these terms, by the Schedule of Fees and Charges published by the Bank, and by applicable directions of the Reserve Bank of India.
+These Terms and Conditions govern every savings account opened with Dominex Bank Limited ("the Bank", "Dominex Bank"), a banking company with its registered office at Dominex House, Bandra Kurla Complex, Mumbai 400051. By opening or continuing to operate a savings account, the account holder agrees to be bound by these terms, by the Schedule of Fees and Charges published by the Bank, and by applicable directions of the Reserve Bank of India.
 
 ## 1. Definitions
 
-1.1 "Account" means a savings bank deposit account maintained with Kestrel Bank in the name of one or more individuals.
+1.1 "Account" means a savings bank deposit account maintained with Dominex Bank in the name of one or more individuals.
 
 1.2 "Monthly Average Balance" or "MAB" means the sum of the end-of-day balances in the Account for each day of a calendar month divided by the number of days in that month.
 
@@ -22,11 +22,11 @@ These Terms and Conditions govern every savings account opened with Kestrel Bank
 
 2.1 A savings account may be opened by resident individuals, Hindu Undivided Families acting through the Karta, and minors through a natural or legally appointed guardian.
 
-2.2 A minor who has completed 10 years of age may open and operate an Account independently under the "Kestrel Young Saver" variant, subject to a maximum balance of ₹1,50,000 and a daily debit limit of ₹5,000.
+2.2 A minor who has completed 10 years of age may open and operate an Account independently under the "Dominex Young Saver" variant, subject to a maximum balance of ₹1,50,000 and a daily debit limit of ₹5,000.
 
 2.3 An Account may be held jointly by a maximum of four (4) individuals, with operating instructions of "Either or Survivor", "Former or Survivor", "Jointly" or "Anyone or Survivors".
 
-2.4 Every applicant must complete Know Your Customer (KYC) verification using a Permanent Account Number (PAN) or Form 60, and one Officially Valid Document. Accounts opened through the Kestrel mobile application using Aadhaar OTP-based e-KYC are limited to an aggregate balance of ₹1,00,000 and total credits of ₹2,00,000 in a year until full KYC is completed, and must be converted to full KYC within 12 months.
+2.4 Every applicant must complete Know Your Customer (KYC) verification using a Permanent Account Number (PAN) or Form 60, and one Officially Valid Document. Accounts opened through the Dominex mobile application using Aadhaar OTP-based e-KYC are limited to an aggregate balance of ₹1,00,000 and total credits of ₹2,00,000 in a year until full KYC is completed, and must be converted to full KYC within 12 months.
 
 2.5 The initial funding required at account opening is ₹2,500 for Metro and Urban branches and ₹1,000 for Semi-urban and Rural branches.
 
@@ -34,7 +34,7 @@ These Terms and Conditions govern every savings account opened with Kestrel Bank
 
 3.1 The account holder shall maintain the following Monthly Average Balance, based on the Branch Category of the home branch:
 
-| Branch Category | Required MAB | Kestrel Savings Max variant |
+| Branch Category | Required MAB | Dominex Savings Max variant |
 |---|---|---|
 | Metro | ₹7,500 | ₹25,000 |
 | Urban | ₹5,000 | ₹25,000 |
@@ -45,7 +45,7 @@ These Terms and Conditions govern every savings account opened with Kestrel Bank
 
 3.3 Before levying the charge, the Bank will send an SMS and email alert to the registered contact details when the running average balance falls below the required MAB, and the account holder will have one (1) calendar month from the date of the alert to restore the balance.
 
-3.4 Non-maintenance charges will never cause the Account balance to become negative. Basic Savings Bank Deposit Accounts (BSBDA), Young Saver accounts and accounts of pensioners receiving pension through Kestrel Bank are exempt from MAB requirements.
+3.4 Non-maintenance charges will never cause the Account balance to become negative. Basic Savings Bank Deposit Accounts (BSBDA), Young Saver accounts and accounts of pensioners receiving pension through Dominex Bank are exempt from MAB requirements.
 
 <!-- pagebreak -->
 
@@ -68,7 +68,7 @@ These Terms and Conditions govern every savings account opened with Kestrel Bank
 
 ## 5. Debit Card and Digital Banking
 
-5.1 A debit card is issued with every individual Account unless the applicant opts out. The default variant is the Kestrel Classic RuPay debit card.
+5.1 A debit card is issued with every individual Account unless the applicant opts out. The default variant is the Dominex Classic RuPay debit card.
 
 5.2 Daily limits applicable to debit cards are as follows:
 
@@ -78,7 +78,7 @@ These Terms and Conditions govern every savings account opened with Kestrel Bank
 | Platinum | ₹1,00,000 | ₹3,00,000 |
 | Signature | ₹2,00,000 | ₹5,00,000 |
 
-5.3 Each month, the account holder may make six (6) free transactions (financial and non-financial combined) at Kestrel Bank ATMs. At other banks' ATMs, the free limit is four (4) transactions in the six metro centres (Mumbai, New Delhi, Chennai, Kolkata, Bengaluru and Hyderabad) and five (5) transactions elsewhere. Transactions beyond these limits are charged as per the Schedule of Fees and Charges.
+5.3 Each month, the account holder may make six (6) free transactions (financial and non-financial combined) at Dominex Bank ATMs. At other banks' ATMs, the free limit is four (4) transactions in the six metro centres (Mumbai, New Delhi, Chennai, Kolkata, Bengaluru and Hyderabad) and five (5) transactions elsewhere. Transactions beyond these limits are charged as per the Schedule of Fees and Charges.
 
 5.4 International usage is disabled by default and can be enabled from the mobile application. International transactions attract a foreign currency markup as published in the Schedule of Fees and Charges.
 
@@ -100,7 +100,7 @@ These Terms and Conditions govern every savings account opened with Kestrel Bank
 
 7.2 The Bank will inform the account holder by letter, email and SMS at least 90 days before the Account becomes inoperative and again on the date of classification.
 
-7.3 An inoperative Account may be reactivated free of charge by submitting updated KYC at any Kestrel Bank branch or through Video-based Customer Identification (V-CIP). Reactivation is completed within three (3) working days of receiving complete documents.
+7.3 An inoperative Account may be reactivated free of charge by submitting updated KYC at any Dominex Bank branch or through Video-based Customer Identification (V-CIP). Reactivation is completed within three (3) working days of receiving complete documents.
 
 7.4 Where an Account remains inoperative for ten (10) years, the balance will be transferred to the Depositor Education and Awareness (DEA) Fund maintained by the Reserve Bank of India. The account holder or legal heirs may still claim the amount from the Bank at any time, together with applicable interest.
 
@@ -126,8 +126,8 @@ These Terms and Conditions govern every savings account opened with Kestrel Bank
 
 ## 11. Grievance Redressal
 
-11.1 Complaints may be raised through the 24x7 phone banking number 1800-209-4646, at any branch, or by email to care@kestrelbank.example.
+11.1 Complaints may be raised through the 24x7 phone banking number 1800-209-4646, at any branch, or by email to care@dominexbank.example.
 
-11.2 If a complaint is not resolved within 21 days, the customer may escalate it to the Principal Nodal Officer, Kestrel Bank, Kestrel House, Mumbai. If the complaint is still unresolved after 30 days or the customer is dissatisfied with the response, the customer may approach the Reserve Bank - Integrated Ombudsman Scheme.
+11.2 If a complaint is not resolved within 21 days, the customer may escalate it to the Principal Nodal Officer, Dominex Bank, Dominex House, Mumbai. If the complaint is still unresolved after 30 days or the customer is dissatisfied with the response, the customer may approach the Reserve Bank - Integrated Ombudsman Scheme.
 
 11.3 These Terms are governed by the laws of India, and the courts in Mumbai shall have exclusive jurisdiction.

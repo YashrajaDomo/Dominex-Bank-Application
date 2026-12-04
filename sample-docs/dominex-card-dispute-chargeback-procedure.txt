@@ -1,4 +1,4 @@
-KESTREL BANK
+DOMINEX BANK
 Card Dispute and Chargeback Procedure
 =====================================
 
@@ -8,9 +8,9 @@ Document reference: KB-OPS-CD-009 | Version 2.4 | Effective from 15 May 2026
 
 1. Purpose
 ----------
-1.1 This Procedure explains how Kestrel Bank handles disputes raised by customers on transactions made with Kestrel debit cards and credit cards, and how the Bank pursues chargebacks with card networks (RuPay, Visa and Mastercard) on behalf of customers.
+1.1 This Procedure explains how Dominex Bank handles disputes raised by customers on transactions made with Dominex debit cards and credit cards, and how the Bank pursues chargebacks with card networks (RuPay, Visa and Mastercard) on behalf of customers.
 
-1.2 It applies to card-present transactions, online (card-not-present) transactions, ATM transactions and recurring payments set up on Kestrel cards.
+1.2 It applies to card-present transactions, online (card-not-present) transactions, ATM transactions and recurring payments set up on Dominex cards.
 
 2. Types of Disputes
 --------------------
@@ -32,15 +32,15 @@ Document reference: KB-OPS-CD-009 | Version 2.4 | Effective from 15 May 2026
 -------------------------
 4.1 Disputes may be raised through any of the following channels:
 
-  * Kestrel mobile application: Cards > Select transaction > Raise dispute.
+  * Dominex mobile application: Cards > Select transaction > Raise dispute.
   * 24x7 phone banking: 1800-209-4646.
-  * Email: carddisputes@kestrelbank.example, from the registered email address.
-  * Any Kestrel Bank branch, using the Card Dispute Form KB-CD-07.
+  * Email: carddisputes@dominexbank.example, from the registered email address.
+  * Any Dominex Bank branch, using the Card Dispute Form KB-CD-07.
 4.2 On receipt of a dispute, the Bank will issue a dispute reference number beginning with "KDR-" by SMS within 24 hours. This reference number must be quoted in all further communication.
 
 4.3 If the card may have been compromised, the cardholder should immediately block the card through the mobile application or phone banking. A replacement card is issued free of charge in cases of confirmed fraud.
 
-Kestrel Bank - Card Dispute and Chargeback Procedure - Page 1
+Dominex Bank - Card Dispute and Chargeback Procedure - Page 1
 
 === Page 2 ===
 
@@ -84,7 +84,7 @@ Kestrel Bank - Card Dispute and Chargeback Procedure - Page 1
 
 7.3 Where the fault lies with the Bank or a third party within the payment system, and the customer reports promptly, the customer has zero liability regardless of the reporting time.
 
-Kestrel Bank - Card Dispute and Chargeback Procedure - Page 2
+Dominex Bank - Card Dispute and Chargeback Procedure - Page 2
 
 === Page 3 ===
 
@@ -116,7 +116,7 @@ Kestrel Bank - Card Dispute and Chargeback Procedure - Page 2
 
 11. Escalation
 --------------
-11.1 If the customer is not satisfied with the resolution, or receives no response within 30 days of raising the dispute, the matter may be escalated to the Grievance Redressal Officer at grievance.cards@kestrelbank.example.
+11.1 If the customer is not satisfied with the resolution, or receives no response within 30 days of raising the dispute, the matter may be escalated to the Grievance Redressal Officer at grievance.cards@dominexbank.example.
 
 11.2 If the complaint remains unresolved 30 days after escalation, or the customer is dissatisfied with the reply, the customer may approach the Reserve Bank - Integrated Ombudsman Scheme through the RBI Complaint Management System.
 
@@ -124,4 +124,4 @@ Kestrel Bank - Card Dispute and Chargeback Procedure - Page 2
 ------------------
 12.1 All dispute records, including customer correspondence and network decisions, are retained for a minimum of eight (8) years from the closure of the dispute.
 
-Kestrel Bank - Card Dispute and Chargeback Procedure - Page 3
+Dominex Bank - Card Dispute and Chargeback Procedure - Page 3

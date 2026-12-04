@@ -1,4 +1,4 @@
-# Kestrel Bank – API Reference
+# Dominex Bank – API Reference
 
 All client traffic goes through **api-gateway** (`http://localhost:4000`). The web UI (`http://localhost:3000`)
 proxies `/api/*` to the gateway (the `/api` prefix is stripped by nginx).

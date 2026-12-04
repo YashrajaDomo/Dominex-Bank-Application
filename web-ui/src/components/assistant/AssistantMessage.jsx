@@ -13,7 +13,7 @@ const CONFIDENCE = {
 };
 
 const TYPES = {
-  rag: { label: 'From Kestrel policies', icon: BookOpen, card: 'border-ink-100 bg-white dark:border-ink-800 dark:bg-ink-900', iconCls: 'text-brand-600 dark:text-brand-400' },
+  rag: { label: 'From Dominex policies', icon: BookOpen, card: 'border-ink-100 bg-white dark:border-ink-800 dark:bg-ink-900', iconCls: 'text-brand-600 dark:text-brand-400' },
   transactions: { label: 'Transaction insight', icon: Receipt, card: 'border-ink-100 bg-white dark:border-ink-800 dark:bg-ink-900', iconCls: 'text-sky-600 dark:text-sky-400' },
   not_found: {
     label: "Not covered by our documents",

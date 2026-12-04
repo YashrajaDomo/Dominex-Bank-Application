@@ -90,7 +90,7 @@ export default function Statements() {
       Number(e.balanceAfter).toFixed(2),
     ]);
     const csv = toCSV(['Date', 'Description', 'Type', 'Reference', 'Counterparty', 'Debit (INR)', 'Credit (INR)', 'Balance (INR)'], rows);
-    downloadText(`kestrel-statement-${account?.accountNumber?.slice(-4) || 'account'}-${from}-to-${to}.csv`, csv);
+    downloadText(`dominex-statement-${account?.accountNumber?.slice(-4) || 'account'}-${from}-to-${to}.csv`, csv);
     toast.success('Statement exported', `${rows.length} transactions saved as CSV.`);
   };
 

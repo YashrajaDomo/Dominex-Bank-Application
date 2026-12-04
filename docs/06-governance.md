@@ -1,6 +1,6 @@
 # 06 · Responsible AI note — governance and guardrails
 
-**Scope.** The Kestrel assistant answers product and policy questions from approved documents and explains the
+**Scope.** The Dominex assistant answers product and policy questions from approved documents and explains the
 authenticated customer's own recent transactions. It is read-only and cannot move money or make decisions.
 
 ## Risks → controls implemented

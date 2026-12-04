@@ -1,6 +1,6 @@
 ---
 title: Schedule of Fees and Charges
-file: kestrel-schedule-of-fees-and-charges.pdf
+file: dominex-schedule-of-fees-and-charges.pdf
 format: pdf
 summary: Tariff tables for savings and current accounts, cash and ATM transactions, debit cards, foreign currency markup, remittances, cheques, loans and service requests.
 ---
@@ -8,7 +8,7 @@ Document reference: KB-TAR-2026-02 | Applicable from 1 August 2026 until further
 
 ## 1. General Notes
 
-1.1 This Schedule lists the service charges levied by Kestrel Bank on retail and business banking products. Unless stated otherwise, all charges are exclusive of Goods and Services Tax (GST), which is levied at the prevailing rate of 18%.
+1.1 This Schedule lists the service charges levied by Dominex Bank on retail and business banking products. Unless stated otherwise, all charges are exclusive of Goods and Services Tax (GST), which is levied at the prevailing rate of 18%.
 
 1.2 Any revision of charges will be displayed at branches and on the Bank's website at least 30 days before it takes effect. Customers who do not wish to accept a revision may close their account within 60 days of the notice without paying any closure charge.
 
@@ -27,7 +27,7 @@ Document reference: KB-TAR-2026-02 | Applicable from 1 August 2026 until further
 
 2.2 Example: a Metro branch customer with an actual MAB of ₹3,500 has a shortfall of ₹4,000. The charge is 6% of ₹4,000 = ₹240 plus GST.
 
-2.3 For the Kestrel Savings Max variant, the non-maintenance charge is a flat ₹600 per month when the MAB falls below the required level.
+2.3 For the Dominex Savings Max variant, the non-maintenance charge is a flat ₹600 per month when the MAB falls below the required level.
 
 ## 3. Savings Account - Transactions and Services
 
@@ -35,7 +35,7 @@ Document reference: KB-TAR-2026-02 | Applicable from 1 August 2026 until further
 |---|---|
 | Cash transactions at branch (deposit or withdrawal) | First 4 per month free; thereafter ₹125 per transaction |
 | Cash deposit above ₹2,00,000 in a month (all channels) | ₹4 per ₹1,000, minimum ₹50 |
-| Kestrel ATM transactions beyond 6 free per month | ₹23 financial; ₹11 non-financial |
+| Dominex ATM transactions beyond 6 free per month | ₹23 financial; ₹11 non-financial |
 | Other bank ATM transactions beyond free limit | ₹23 financial; ₹11 non-financial |
 | Declined ATM transaction due to insufficient balance | ₹25 per instance |
 | Additional cheque book (beyond 25 free leaves per year) | ₹4 per leaf |
@@ -57,7 +57,7 @@ Document reference: KB-TAR-2026-02 | Applicable from 1 August 2026 until further
 | Business Classic | ₹25,000 | ₹1,800 |
 | Business Plus | ₹1,00,000 | ₹3,500 |
 | Business Elite | ₹5,00,000 | ₹6,000 |
-| Kestrel Startup (DPIIT recognised) | Nil for first 18 months | Nil |
+| Dominex Startup (DPIIT recognised) | Nil for first 18 months | Nil |
 
 | Service (current accounts) | Charge |
 |---|---|
@@ -79,9 +79,9 @@ Document reference: KB-TAR-2026-02 | Applicable from 1 August 2026 until further
 
 ## 6. Foreign Currency Transactions
 
-6.1 A foreign currency markup of 3.25% of the transaction amount is applied to all international transactions on Kestrel debit cards and credit cards, including online transactions in Indian Rupees with merchants located outside India.
+6.1 A foreign currency markup of 3.25% of the transaction amount is applied to all international transactions on Dominex debit cards and credit cards, including online transactions in Indian Rupees with merchants located outside India.
 
-6.2 The Kestrel Voyager credit card carries a reduced foreign currency markup of 1.49%.
+6.2 The Dominex Voyager credit card carries a reduced foreign currency markup of 1.49%.
 
 6.3 Cash withdrawal at an ATM outside India is charged at ₹175 per withdrawal in addition to the markup. Balance enquiry at an ATM outside India is charged at ₹30.
 

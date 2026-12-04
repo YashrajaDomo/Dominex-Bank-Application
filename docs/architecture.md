@@ -1,6 +1,6 @@
-# Kestrel Bank — Architecture
+# Dominex Bank — Architecture
 
-Kestrel Bank is a retail-banking prototype built as **eight independently deployable microservices**, each with
+Dominex Bank is a retail-banking prototype built as **eight independently deployable microservices**, each with
 its own codebase, container and data store, plus a React web client. A Generative-AI assistant answers policy
 questions from documents held in **Azure Blob Storage** (RAG over a local **Qdrant** vector database) and explains a
 customer's own transactions through **function calling**, using **Azure OpenAI** only.

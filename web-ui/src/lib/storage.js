@@ -1,9 +1,9 @@
 // Small, safe wrappers around Web Storage.
 const KEYS = {
-  token: 'kestrel.token',
-  user: 'kestrel.user',
-  expiresAt: 'kestrel.expiresAt',
-  theme: 'kestrel.theme',
+  token: 'dominex.token',
+  user: 'dominex.user',
+  expiresAt: 'dominex.expiresAt',
+  theme: 'dominex.theme',
 };
 
 function read(store, key, fallback = null) {

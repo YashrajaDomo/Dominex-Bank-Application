@@ -1,14 +1,14 @@
 ---
 title: Customer Privacy Policy
-file: kestrel-customer-privacy-policy.pdf
+file: dominex-customer-privacy-policy.pdf
 format: pdf
-summary: What personal data Kestrel Bank collects, why, who it is shared with, how long it is kept, customer rights under the DPDP Act and how to contact the Data Protection Officer.
+summary: What personal data Dominex Bank collects, why, who it is shared with, how long it is kept, customer rights under the DPDP Act and how to contact the Data Protection Officer.
 ---
 Document reference: KB-LGL-PRV-002 | Version 4.2 | Effective from 1 April 2026
 
 ## 1. Introduction
 
-1.1 Kestrel Bank Limited ("Kestrel Bank", "we", "us") respects the privacy of its customers. This Policy describes how we collect, use, share, store and protect personal data, and the rights available to customers under the Digital Personal Data Protection Act, 2023 ("DPDP Act") and other applicable laws of India.
+1.1 Dominex Bank Limited ("Dominex Bank", "we", "us") respects the privacy of its customers. This Policy describes how we collect, use, share, store and protect personal data, and the rights available to customers under the Digital Personal Data Protection Act, 2023 ("DPDP Act") and other applicable laws of India.
 
 1.2 This Policy applies to all customers, prospective customers, guarantors, co-applicants, nominees and visitors to our branches, website and mobile application.
 
@@ -52,7 +52,7 @@ Document reference: KB-LGL-PRV-002 | Version 4.2 | Effective from 1 April 2026
 
 ## 5. Sharing of Personal Data
 
-5.1 Kestrel Bank does not sell personal data to any third party.
+5.1 Dominex Bank does not sell personal data to any third party.
 
 5.2 We share personal data only to the extent necessary with:
 
@@ -107,7 +107,7 @@ Document reference: KB-LGL-PRV-002 | Version 4.2 | Effective from 1 April 2026
 - nominate another individual to exercise these rights in the event of death or incapacity; and
 - seek grievance redressal.
 
-9.2 Requests may be submitted through the mobile application (Profile > Privacy > My Data Requests), by email to privacy@kestrelbank.example, or at any branch. We will verify the identity of the requester before acting on the request.
+9.2 Requests may be submitted through the mobile application (Profile > Privacy > My Data Requests), by email to privacy@dominexbank.example, or at any branch. We will verify the identity of the requester before acting on the request.
 
 9.3 We will respond to data principal requests within 21 days of receipt. If the request is complex, we may extend this period by a further 14 days after informing the customer of the reason.
 
@@ -127,11 +127,11 @@ Document reference: KB-LGL-PRV-002 | Version 4.2 | Effective from 1 April 2026
 
 ## 12. Data Protection Officer and Grievances
 
-12.1 Kestrel Bank has appointed a Data Protection Officer (DPO), who is based in India and is responsible for addressing privacy queries and grievances:
+12.1 Dominex Bank has appointed a Data Protection Officer (DPO), who is based in India and is responsible for addressing privacy queries and grievances:
 
 Data Protection Officer: Ms. Ritika Venkataraman
-Address: Kestrel House, Bandra Kurla Complex, Mumbai 400051
-Email: dpo@kestrelbank.example
+Address: Dominex House, Bandra Kurla Complex, Mumbai 400051
+Email: dpo@dominexbank.example
 
 12.2 Privacy grievances are acknowledged within 48 hours and resolved within 30 days. If the customer is not satisfied with the resolution, the customer may file a complaint with the Data Protection Board of India.
 

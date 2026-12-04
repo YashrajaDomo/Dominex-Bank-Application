@@ -1,16 +1,16 @@
 ---
 title: Personal Loan Eligibility Policy
-file: kestrel-personal-loan-eligibility-policy.docx
+file: dominex-personal-loan-eligibility-policy.docx
 format: docx
-summary: Who can borrow under Kestrel personal loans - age limits, income thresholds, credit score, loan amount, tenure, interest bands, fees and required documents.
+summary: Who can borrow under Dominex personal loans - age limits, income thresholds, credit score, loan amount, tenure, interest bands, fees and required documents.
 ---
 Document reference: KB-CRD-PL-004 | Version 3.1 | Approved by the Retail Credit Committee | Effective from 1 June 2026
 
 ## 1. Purpose and Scope
 
-1.1 This Policy sets out the eligibility criteria, documentation requirements and pricing framework for unsecured personal loans offered by Kestrel Bank under the "Kestrel Personal Loan" product.
+1.1 This Policy sets out the eligibility criteria, documentation requirements and pricing framework for unsecured personal loans offered by Dominex Bank under the "Dominex Personal Loan" product.
 
-1.2 The Policy applies to all branches, the digital lending journey on the Kestrel mobile application and direct selling agents engaged by the Bank. No exception to this Policy may be granted except as described in Section 9.
+1.2 The Policy applies to all branches, the digital lending journey on the Dominex mobile application and direct selling agents engaged by the Bank. No exception to this Policy may be granted except as described in Section 9.
 
 1.3 Personal loans may be used for any legitimate personal purpose such as medical expenses, education, travel, weddings or home renovation. Loans may not be used for speculative purposes, investment in capital markets, purchase of land or any activity prohibited by law.
 
@@ -40,7 +40,7 @@ Document reference: KB-CRD-PL-004 | Version 3.1 | Approved by the Retail Credit 
 |---|---|
 | Category A cities (Mumbai, Delhi NCR, Bengaluru, Chennai, Hyderabad, Kolkata, Pune, Ahmedabad) | ₹28,000 |
 | All other locations | ₹22,000 |
-| Existing Kestrel salary account holders (any location) | ₹20,000 |
+| Existing Dominex salary account holders (any location) | ₹20,000 |
 
 4.2 Self-employed applicants must show a minimum annual income of ₹4,80,000 as per the latest Income Tax Return, and minimum business turnover of ₹15,00,000 for non-professionals.
 
@@ -63,7 +63,7 @@ Document reference: KB-CRD-PL-004 | Version 3.1 | Approved by the Retail Credit 
 
 6.3 Applicants are not eligible if, in the last 12 months, any credit facility has been overdue by more than 30 days, or if any loan or card has been reported as "settled" or "written off" in the last 36 months.
 
-6.4 Applicants with no credit history ("new to credit") may be considered only if they are existing Kestrel salary account holders with at least six (6) salary credits.
+6.4 Applicants with no credit history ("new to credit") may be considered only if they are existing Dominex salary account holders with at least six (6) salary credits.
 
 ## 7. Loan Amount and Tenure
 
@@ -121,7 +121,7 @@ Document reference: KB-CRD-PL-004 | Version 3.1 | Approved by the Retail Credit 
 - Proof of business existence: GST registration, Udyam registration, shop and establishment licence or certificate of practice.
 - Bank statements of the main business account for the last twelve (12) months.
 
-10.3 Existing Kestrel salary account holders with a pre-approved offer need only provide PAN and complete Aadhaar-based e-KYC on the mobile application.
+10.3 Existing Dominex salary account holders with a pre-approved offer need only provide PAN and complete Aadhaar-based e-KYC on the mobile application.
 
 ## 11. Co-applicants
 

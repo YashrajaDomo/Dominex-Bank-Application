@@ -1,6 +1,6 @@
 {
   "info": {
-    "name": "Kestrel Bank API",
+    "name": "Dominex Bank API",
     "description": "All core banking and AI endpoints through the api-gateway. Run folders top to bottom: tokens and ids are saved into collection variables. Set adminEmail/adminPassword to the values in your .env.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
@@ -11,7 +11,7 @@
     },
     {
       "key": "adminEmail",
-      "value": "admin@kestrelbank.example"
+      "value": "admin@dominexbank.example"
     },
     {
       "key": "adminPassword",
@@ -1287,7 +1287,7 @@
                 {
                   "key": "file",
                   "type": "file",
-                  "src": "../sample-docs/demo-upload/kestrel-fd-premature-withdrawal-policy.pdf"
+                  "src": "../sample-docs/demo-upload/dominex-fd-premature-withdrawal-policy.pdf"
                 }
               ]
             },
@@ -1356,13 +1356,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/documents/kestrel-fd-premature-withdrawal-policy.pdf",
+              "raw": "{{baseUrl}}/documents/dominex-fd-premature-withdrawal-policy.pdf",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "documents",
-                "kestrel-fd-premature-withdrawal-policy.pdf"
+                "dominex-fd-premature-withdrawal-policy.pdf"
               ]
             }
           }
@@ -1632,7 +1632,7 @@
             ],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"message\": \"What is Kestrel Bank's share price today?\"\n}"
+              "raw": "{\n  \"message\": \"What is Dominex Bank's share price today?\"\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/ai/chat",

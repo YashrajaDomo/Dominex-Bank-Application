@@ -45,7 +45,7 @@ const expect = (cond, msg) => { if (!cond) throw new Error(msg); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 (async () => {
-  console.log(c.b(`\nKestrel Bank smoke test → ${BASE}\n`));
+  console.log(c.b(`\nDominex Bank smoke test → ${BASE}\n`));
   const stamp = Date.now().toString(36);
   const users = {};
 

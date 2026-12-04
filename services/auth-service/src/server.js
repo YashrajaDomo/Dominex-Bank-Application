@@ -28,7 +28,7 @@ const app = baseApp();
 healthRoute(app, { database: () => db.query('SELECT 1') });
 
 const toUser = (r) => ({ id: r.id, email: r.email, fullName: r.full_name, role: r.role, createdAt: r.created_at });
-const sign = (u) => jwt.sign({ sub: u.id, email: u.email, role: u.role, name: u.full_name }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN, issuer: 'kestrel-auth' });
+const sign = (u) => jwt.sign({ sub: u.id, email: u.email, role: u.role, name: u.full_name }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN, issuer: 'dominex-auth' });
 const tokenResponse = (row) => ({ token: sign(row), tokenType: 'Bearer', expiresIn: JWT_EXPIRES_IN, user: toUser(row) });
 
 const registerSchema = z.object({
@@ -77,7 +77,7 @@ app.post('/auth/validate', asyncHandler(async (req, res) => {
   const token = req.body?.token;
   if (!token) throw errors.unauthorized();
   try {
-    const claims = jwt.verify(token, JWT_SECRET, { issuer: 'kestrel-auth' });
+    const claims = jwt.verify(token, JWT_SECRET, { issuer: 'dominex-auth' });
     res.json({ valid: true, user: { sub: claims.sub, email: claims.email, role: claims.role, name: claims.name }, exp: claims.exp });
   } catch (e) {
     throw errors.unauthorized(e.name === 'TokenExpiredError' ? 'Session expired, please sign in again' : 'Invalid token');

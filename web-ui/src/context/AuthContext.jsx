@@ -32,7 +32,7 @@ export function AuthProvider({ children }) {
     local.remove(KEYS.expiresAt);
     try {
       Object.keys(sessionStorage)
-        .filter((k) => k.startsWith('kestrel.'))
+        .filter((k) => k.startsWith('dominex.'))
         .forEach((k) => session.remove(k));
     } catch {
       /* ignore */

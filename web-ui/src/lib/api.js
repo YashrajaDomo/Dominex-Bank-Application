@@ -92,7 +92,7 @@ export async function request(path, { method = 'GET', body, headers, raw = false
     });
   } catch (e) {
     if (e?.name === 'AbortError') throw e;
-    throw new ApiError('Unable to reach Kestrel Bank. Check your connection and try again.', {
+    throw new ApiError('Unable to reach Dominex Bank. Check your connection and try again.', {
       code: 'NETWORK_ERROR',
     });
   }
