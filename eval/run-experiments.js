@@ -2,6 +2,7 @@
 // Controlled Gen-AI experiments E1–E6 against the running stack (one variable changed at a time).
 //   node eval/run-experiments.js                 run everything
 //   node eval/run-experiments.js --only E1,E4    run a subset
+//   node eval/run-experiments.js --only F --no-docs   confirm combined candidates (needs E3 collections)
 //   node eval/run-experiments.js --dry           print the plan only
 // Writes: eval/results/<run-id>/*.csv, eval/results/<run-id>/summary.json,
 //         appends to eval/experiment-log.csv and refreshes the RESULTS block in docs/05-experiments.md.
@@ -16,6 +17,7 @@ const BASE = process.env.GATEWAY_URL || `http://localhost:${env.GATEWAY_PORT || 
 const arg = (n) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : null; };
 const ONLY = (arg('--only') || 'E1,E2,E3,E4,E5,E6,G').split(',').map((s) => s.trim().toUpperCase());
 const DRY = process.argv.includes('--dry');
+const NO_DOCS = process.argv.includes('--no-docs'); // e.g. --only F --no-docs: keep the generated results block in docs untouched
 const CONCURRENCY = Number(arg('--concurrency') || 3);
 
 // ---------------- evaluation set ----------------
@@ -234,6 +236,29 @@ async function main() {
     summary.experiments.G = { passRate, rows };
   }
 
+  if (ONLY.includes('F')) {
+    // Confirmation: each sweep above varies one knob from the baseline, so the winners are re-tested
+    // together before adoption (interactions, e.g. smaller chunks × larger top-k, are not additive).
+    console.log('F · confirmation of combined candidate configurations');
+    const CANDIDATES = [
+      { name: 'baseline: 600 tok, k=4, th=0.45', o: { collection: 'exp_chunks_600', topK: 4, threshold: 0.45 } },
+      { name: '300 tok, k=4, th=0.4', o: { collection: 'exp_chunks_300', topK: 4, threshold: 0.4 } },
+      { name: '300 tok, k=6, th=0.4', o: { collection: 'exp_chunks_300', topK: 6, threshold: 0.4 } },
+      { name: '300 tok, k=8, th=0.4', o: { collection: 'exp_chunks_300', topK: 8, threshold: 0.4 } },
+      { name: '300 tok, k=8, th=0.3', o: { collection: 'exp_chunks_300', topK: 8, threshold: 0.3 } },
+    ];
+    for (const c of CANDIDATES) {
+      const st = await api('GET', `/ai/ingest/status?collection=${c.o.collection}`);
+      if (!st.pointsCount) throw new Error(`collection ${c.o.collection} is empty: run E3 first`);
+    }
+    const t = await sweep('F', 'config', CANDIDATES.map((c) => c.name), modelSet, (v) => ({ promptVersion: '3', reasoningEffort: 'minimal', ...CANDIDATES.find((c) => c.name === v).o }), (v, mine) => {
+      const ans = mine.filter((x) => x.expected === 'answer'); const nf = mine.filter((x) => x.expected === 'not_found');
+      return { answer_rate: r2(avg(ans.map((x) => (x.type !== 'not_found' ? 1 : 0)))), not_found_accuracy: r2(avg(nf.map((x) => (x.type === 'not_found' ? 1 : 0)))) };
+    });
+    t.forEach((r) => { record('F', 'config', r.config, r); console.log(`     answers ${pct(r.answer_rate)} · not-found ${pct(r.not_found_accuracy)}`); });
+    summary.experiments.F = { table: t };
+  }
+
   // ---------------- recommendation ----------------
   const rec = {
     PROMPT_RAG_VERSION: summary.experiments.E1?.best ?? base.promptVersion,
@@ -249,8 +274,8 @@ async function main() {
   const lines = logRows.map((r) => cols.map((c) => csvCell(r[c])).join(','));
   if (!fs.existsSync(logFile)) fs.writeFileSync(logFile, cols.join(',') + '\n');
   fs.appendFileSync(logFile, lines.join('\n') + '\n');
-  writeMarkdown(summary);
-  console.log(`\nRecommended (computed — review before adopting): ${JSON.stringify(rec)}\nResults in eval/results/${runId}/ · log appended to eval/experiment-log.csv · docs/05-experiments.md updated`);
+  if (!NO_DOCS) writeMarkdown(summary);
+  console.log(`\nRecommended (computed — review before adopting): ${JSON.stringify(rec)}\nResults in eval/results/${runId}/ · log appended to eval/experiment-log.csv${NO_DOCS ? '' : ' · docs/05-experiments.md updated'}`);
 }
 
 function mdTable(rows) {

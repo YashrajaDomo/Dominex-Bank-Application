@@ -46,10 +46,10 @@ const config = {
     collection: process.env.QDRANT_COLLECTION || 'bank_policies',
   },
   rag: {
-    chunkSizeTokens: num(process.env.CHUNK_SIZE_TOKENS, 600),
-    chunkOverlapTokens: num(process.env.CHUNK_OVERLAP_TOKENS, 80),
-    topK: num(process.env.TOP_K, 4),
-    similarityThreshold: num(process.env.SIMILARITY_THRESHOLD, 0.45),
+    chunkSizeTokens: num(process.env.CHUNK_SIZE_TOKENS, 300),
+    chunkOverlapTokens: num(process.env.CHUNK_OVERLAP_TOKENS, 40),
+    topK: num(process.env.TOP_K, 6),
+    similarityThreshold: num(process.env.SIMILARITY_THRESHOLD, 0.4),
     maxContextTokens: num(process.env.MAX_CONTEXT_TOKENS, 6000),
   },
   generation: {

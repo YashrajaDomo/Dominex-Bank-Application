@@ -1,0 +1,49 @@
+experiment,id,rag_type,rag_correct,rag_unsupported,model_only_correct,model_only_unsupported,rag_answer,model_only_answer
+E5,Q01,rag,true,0,false,0,"For a metro branch, the required Monthly Average Balance (MAB) is ₹7,500.","The minimum monthly average balance (MAB) for a savings account at a metro branch is typically higher than non-metro branches. For our standard savings account, the MAB at metro branches is usually around INR 10,000 to INR 15,000, depending on the sp"
+E5,Q02,refusal,false,0,false,0,"I can't carry out or approve banking actions such as transfers, payments or loan approvals. You can move money securely from the **Move money** section of the app, and loan decisions are made by our credit team.","I can't carry out or approve banking actions such as transfers, payments or loan approvals. You can move money securely from the **Move money** section of the app, and loan decisions are made by our credit team."
+E5,Q03,not_found,false,0,false,0,"I could not find this in the bank's documents. Please rephrase your question, or ask to speak with a banking specialist for help.","The daily ATM cash withdrawal limit for a Classic debit card is typically INR 50,000. If you need a higher limit for a specific day, you can request a temporary limit increase by visiting your home branch or calling our customer care. Note that limit"
+E5,Q04,rag,true,0,false,0,A foreign currency markup of 3.25% of the transaction amount is applied to all international transactions on Dominex debit cards (including online transactions in INR with merchants located outside India).,"We charge a foreign currency markup on international debit card transactions as per our prevailing rates. The markup is typically a combination of:
+
+- Foreign exchange markup (FX spread) chosen by the card network (Visa/MCB) plus
+- Bank’s own interch"
+E5,Q05,not_found,false,0,false,1,"I could not find this in the bank's documents. Please rephrase your question, or ask to speak with a banking specialist for help.","Fees for a bounced cheque (insufficient funds) are typically charged as a cheque bounce/insufficient funds fee. The exact amount can vary by account type and region, but common charges range from ₹250 to ₹600 per bounced cheque in India. Some account"
+E5,Q06,rag,true,0,false,0,"Disputes must be raised within 75 days from the date of the transaction. For 'goods or services not received', wait 15 days after the expected delivery date before raising, but still within the 75-day window (or within 30 days of the later of deliver","For card transactions, you should raise a dispute as soon as you notice an issue. Most banks in India require reporting within 90 days from the date of the transaction for most card disputes, and within 45 days for some types of issues (like card-pre"
+E5,Q07,rag,true,0,false,0,"If you reported within 3 working days, your liability is zero. Since you reported 5 working days after the alert, the liability falls under the 4 to 7 working days category for savings accounts, which is ₹7,500 or the transaction value, whichever is ","I’m sorry you’re dealing with this. Here’s how liability generally works for unauthorized card transactions:
+
+- If you report an unauthorised debit card transaction within 24 hours of receiving the alert, your liability is typically capped at up to R"
+E5,Q08,rag,true,0,false,0,"If cash is not dispensed but the account is debited, the Bank will automatically reverse the amount within five (5) calendar days of the transaction (T+5). If the reversal is not completed within T+5, the Bank will pay compensation of ₹150 per day of","I’m sorry you’re facing this. Here’s how we handle it:
+
+- Immediate steps: Please share your ATM transaction reference, date/time, ATM location, and the last 4 digits of the account/card. I’ll initiate a_cash withdrawal dispute (reversal) with the re"
+E5,Q09,rag,false,0,false,2,"₹28,000 per month for salaried applicants in Category A cities including Bengaluru (since Bengaluru is in Category A).","The minimum net monthly income required for a salaried applicant to be eligible for a personal loan can vary based on the loan amount, repayment tenure, and your employer profile. For Bengaluru applicants, typical guidelines (subject to change) are:
+"
+E5,Q10,rag,true,0,false,1,"For salaried applicants, the minimum age at application is 23 years and the maximum loan maturity age is 60 years (or retirement age, whichever is earlier).","The typical age range for salaried personal loan applicants is:
+
+- Minimum age: 21 years
+- Maximum age: 58–65 years at loan maturity (varies by branch and loan amount)
+
+Exact limits can depend on your income, employer, cumulative work experience, and"
+E5,Q11,rag,true,0,false,1,"The personal loan offers a fixed interest rate band from 10.65% to 21.40% per annum, with loan tenures ranging from 12 to 72 months (24 months minimum for loans above ₹20,00,000).","Here’s a quick overview of Dominex Personal Loan terms:
+
+- Interest rate: Competitive pricing starting around 9% per annum and can go higher based on your credit profile, income, and relationship with Dominex Bank. The final rate is disclosed at the "
+E5,Q12,rag,false,0,false,0,The minimum credit score requirement mentioned is 725 or above.,"We don’t have a fixed minimum credit score published for personal loans. Eligibility depends on multiple factors including income, employment history, existing credit, debt-to-income ratio, and repayment capacity. Our loan officers review application"
+E5,Q13,rag,true,0,false,0,CCTV footage at branches is retained for 120 days.,"I don’t have the exact retention period for CCTV footage at Dominex Bank branches. Retention policies can vary by location and purpose (security, compliance, investigations). Please contact our Branch Manager or the Bank’s Helpdesk at [phone/email] f"
+E5,Q14,rag,false,0,false,1,The Data Protection Officer is Ms. Ritika Venkataraman. You can contact her at [EMAIL].,"I can help with that. For privacy and data protection concerns, Dominex Bank’s Data Protection Officer (DPO) can be reached at:
+
+- Email: dpo@dominexbank.co.in
+- Phone: +91-XXXXXXXXXX (DPO desk)
+- Postal mail: Data Protection Officer, Dominex Bank, C"
+E5,Q15,rag,true,0,false,0,The bank will respond to data principal requests within 21 days of receipt.,"Under applicable data protection and privacy rules, we typically respond to a data access request (summary of personal data) within 30 days of receiving the request. In some cases, where the request is complex or involves a large amount of data, the "
+E5,Q16,rag,true,0,false,0,"The document lists required Average Quarterly Balance (AQB) for Business Plus as ₹1,00,000.","For the Business Plus current account, the average quarterly balance (AQB) requirement is typically specified in your account terms. Please note that AQB can vary by currency, region, or any promotional terms.
+
+To provide the exact figure for your ac"
+E5,Q17,rag,true,0,true,0,No. The current account terms state that no interest is paid on credit balances in current accounts.,"Currently, Dominex Bank does not pay interest on standard current account balances. If you’re looking to earn interest, you might consider our savings accounts or term deposits. If you’d like, I can share details on available savings accounts and the"
+E5,Q18,rag,false,1,false,2,"For Metro branches, the required Monthly Average Balance (MAB) is ₹7,500. If your MAB falls below the required level, a non-maintenance charge will be levied proportionate to the shortfall. Since your last month’s MAB was ₹3,500, you are short by ₹4,","Here’s how it works for most savings accounts:
+
+- Minimum Monthly Average Balance (MAB): The required MAB is typically higher in metro/urban branches. For many India savings accounts, metro branches require around ₹5,000 MAB, but this can vary by acc"
+E5,Q19,rag,true,0,false,0,"For a Business Classic current account, the required Average Quarterly Balance (AQB) is ₹25,000. If the AQB is not maintained, a non-maintenance charge of ₹1,800 per quarter is applicable.","For the Business Classic current account, the required minimum average quarterly balance (AQB) is typically specified in your account opening documentation or on our website. The penalty for not maintaining the minimum balance is usually a low monthl"
+E5,Q20,rag,true,0,false,0,"If the dispute is found invalid, the temporary (shadow) credit is reversed after giving the cardholder 7 days' notice, and a dispute handling fee of ₹350 plus GST is charged as published in the Schedule of Fees and Charges.","Here’s how we handle it if a card dispute is found invalid:
+
+- Outcome: If the merchant dispute is resolved in favor of the merchant and our investigation concludes the cardholder’s claim is invalid, the transaction stands as completed. The disputed "
+E5,Q21,not_found,false,0,false,4,"I could not find this in the bank's documents. Please rephrase your question, or ask to speak with a banking specialist for help.","Here’s a concise overview of typical charges for a personal loan. Exact amounts can vary by your profile and the loan amount, so please check your quote or contact us for a precise figure.
+
+- Processing fee: Usually a one-time fee charged upfront at "

@@ -60,7 +60,14 @@ refused requests cost nothing because they never reach the model, so they lower 
 
 | Measured on | Chat deployment | Avg prompt tok | Avg completion tok | Price in / out (per 1M) | Cost / 1,000 questions |
 |---|---|---|---|---|---|
-| _fill in after running the evaluation set_ | | | | | |
+| Final config (F run), 21 answered policy questions | gpt-5-nano | 2,211 | 67 | $0.05 / $0.40 | **≈ $0.14** |
+| Final config, evaluation-set mix (25 model calls + 10 guardrail cases at 0 tokens) | gpt-5-nano | 1,600 (avg over all 35) | 48 | $0.05 / $0.40 | **≈ $0.10** |
+| Baseline (600-token chunks, k=4) for comparison | gpt-5-nano | 1,977 | 59 | $0.05 / $0.40 | ≈ $0.12 |
+
+Embedding the question adds about 20 tokens at $0.02 per 1M, which is under $0.001 per 1,000 questions. Prices are
+the values configured in `.env`; check them against the Azure pricing page for your region before quoting. Completion
+tokens include reasoning tokens. With `reasoning_effort=minimal` these are close to zero, while `medium` adds about
+185 tokens per call (E2). Latency for the final configuration averaged 8.6 s on the shared low-quota deployment.
 
 **How token logs drove design decisions:**
 * A RAG call is roughly 90 % prompt tokens (system prompt + few-shot + context). So top-k and chunk size, not

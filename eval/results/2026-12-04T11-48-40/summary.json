@@ -1,0 +1,83 @@
+{
+  "runId": "2026-12-04T11-48-40",
+  "date": "2026-12-04T11:48:40.834Z",
+  "baseline": {
+    "chatDeployment": "gpt-5-nano",
+    "reasoningEffort": "minimal",
+    "embeddingDeployment": "text-embedding-3-small",
+    "promptVersion": "3",
+    "temperature": 0.1,
+    "topK": 4,
+    "threshold": 0.45,
+    "chunkSize": 600,
+    "overlap": 80
+  },
+  "experiments": {
+    "F": {
+      "table": [
+        {
+          "config": "baseline: 600 tok, k=4, th=0.45",
+          "accuracy": 0.68,
+          "behaviour_accuracy": 0.84,
+          "retrieval_hit_rate": 0.81,
+          "format_compliance": 1,
+          "avg_total_tokens": 2036,
+          "avg_latency_ms": 4100,
+          "answer_rate": 0.86,
+          "not_found_accuracy": 1
+        },
+        {
+          "config": "300 tok, k=4, th=0.4",
+          "accuracy": 0.8,
+          "behaviour_accuracy": 0.92,
+          "retrieval_hit_rate": 0.95,
+          "format_compliance": 1,
+          "avg_total_tokens": 1865,
+          "avg_latency_ms": 6059,
+          "answer_rate": 1,
+          "not_found_accuracy": 0.75
+        },
+        {
+          "config": "300 tok, k=6, th=0.4",
+          "accuracy": 0.88,
+          "behaviour_accuracy": 0.96,
+          "retrieval_hit_rate": 0.95,
+          "format_compliance": 1,
+          "avg_total_tokens": 2296,
+          "avg_latency_ms": 8646,
+          "answer_rate": 1,
+          "not_found_accuracy": 1
+        },
+        {
+          "config": "300 tok, k=8, th=0.4",
+          "accuracy": 0.84,
+          "behaviour_accuracy": 0.96,
+          "retrieval_hit_rate": 0.95,
+          "format_compliance": 1,
+          "avg_total_tokens": 2645,
+          "avg_latency_ms": 10738,
+          "answer_rate": 1,
+          "not_found_accuracy": 1
+        },
+        {
+          "config": "300 tok, k=8, th=0.3",
+          "accuracy": 0.84,
+          "behaviour_accuracy": 0.96,
+          "retrieval_hit_rate": 0.95,
+          "format_compliance": 0.96,
+          "avg_total_tokens": 3077,
+          "avg_latency_ms": 12884,
+          "answer_rate": 1,
+          "not_found_accuracy": 1
+        }
+      ]
+    }
+  },
+  "recommended": {
+    "PROMPT_RAG_VERSION": "3",
+    "TEMPERATURE": 0.1,
+    "CHUNK_SIZE_TOKENS": 600,
+    "TOP_K": 4,
+    "SIMILARITY_THRESHOLD": 0.45
+  }
+}

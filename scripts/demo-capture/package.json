@@ -1,0 +1,7 @@
+{
+  "name": "dominex-demo-capture",
+  "private": true,
+  "description": "Drives the running stack end to end and captures a screenshot of every step into docs/screenshots",
+  "scripts": { "capture": "node capture.js" },
+  "devDependencies": { "playwright": "1.65.2" }
+}
