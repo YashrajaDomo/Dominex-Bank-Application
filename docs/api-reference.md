@@ -113,7 +113,7 @@ AI response:
   "maskedMessage": "My card is [CARD_NUMBER] …",
   "toolCalls": [{ "name": "get_recent_transactions", "arguments": { "account_id": "…", "limit": 3 }, "status": "executed | denied", "resultCount": 3 }],
   "usage": { "promptTokens": 812, "completionTokens": 96, "totalTokens": 908, "estimatedCostUsd": 0.00021 },
-  "model": "gpt-4o-mini",
+  "model": "gpt-5-nano",
   "promptVersion": "rag-answer@3",
   "latencyMs": 1430,
   "disclaimer": "AI-generated response for information only. Not financial advice.",

@@ -1,0 +1,11 @@
+Audit log sample: 25 records (docs/evidence/audit-log-sample.json)
+
+Unmasked PII found:
+card number (13-19 digits)   0 matches
+Aadhaar (12 digits)          0 matches
+PAN                          0 matches
+Indian mobile                0 matches
+email address                0 matches
+
+Masked placeholders present: [CARD_NUMBER], [PHONE]
+(the PII in the test questions was replaced before storage)

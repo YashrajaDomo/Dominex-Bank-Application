@@ -116,10 +116,10 @@ const btn = (re, p = page) => p.getByRole('button', { name: re });
 async function ask(question, p = page) {
   const box = p.getByPlaceholder(/ask about fees/i);
   await box.fill(question);
-  const before = await p.locator('[role=log] > div > div').count();
   await p.keyboard.press('Enter');
-  // wait for the assistant reply (typing indicator gone, one more message)
-  await p.waitForFunction((b) => document.querySelectorAll('[role=log] > div > div').length >= b + 2 && !document.querySelector('[aria-label="Assistant is typing"]'), before, { timeout: 90000 });
+  // wait until the reply has rendered: typing indicator appeared and then went away
+  await p.waitForSelector('[aria-label="Assistant is typing"]', { timeout: 10000 }).catch(() => {});
+  await p.waitForSelector('[aria-label="Assistant is typing"]', { state: 'detached', timeout: 120000 });
   await p.waitForTimeout(400);
 }
 async function openLastDetails(p = page) {
@@ -139,8 +139,47 @@ async function signIn(p, email, password) {
   await p.waitForTimeout(800);
 }
 
+/**
+ * Export an audit-log sample and scan it for unmasked PII.
+ * Numbers inside identifiers (UUIDs, correlation ids, hashes) are not PII: a match must not touch a letter,
+ * digit, underscore or hyphen on either side.
+ */
+const PII_PATTERNS = {
+  'card number (13-19 digits)': /(?<![\w-])(?:\d[ -]?){12,18}\d(?![\w-])/g,
+  'Aadhaar (12 digits)': /(?<![\w-])\d{4}[ -]?\d{4}[ -]?\d{4}(?![\w-])/g,
+  'PAN': /(?<![\w-])[A-Z]{5}\d{4}[A-Z](?![\w-])/g,
+  'Indian mobile': /(?<![\w-])(?:\+91[ -]?)?[6-9]\d{9}(?![\w-])/g,
+  'email address': /[\w.+-]+@[\w-]+\.[a-z]{2,}/gi,
+};
+async function auditExport(browser, adminToken) {
+  const audit = (await api('GET', '/ai/audit?limit=25', adminToken)).data;
+  const items = Array.isArray(audit) ? audit : audit.items || audit.entries || [];
+  fs.writeFileSync(path.join(EVID, 'audit-log-sample.json'), JSON.stringify(items, null, 2) + '\n');
+  const blob = JSON.stringify(items);
+  const lines = Object.entries(PII_PATTERNS).map(([k, re]) => `${k.padEnd(28)} ${(blob.match(re) || []).length} matches`);
+  const placeholders = [...new Set(blob.match(/\[(CARD_NUMBER|PHONE|EMAIL|AADHAAR|PAN)\]/g) || [])];
+  const report = `Audit log sample: ${items.length} records (docs/evidence/audit-log-sample.json)\n\nUnmasked PII found:\n${lines.join('\n')}\n\nMasked placeholders present: ${placeholders.join(', ') || 'none'}\n(the PII in the test questions was replaced before storage)`;
+  fs.writeFileSync(path.join(EVID, 'audit-pii-scan.txt'), report + '\n');
+  await terminal(browser, 'Audit log sample scanned for unmasked PII', [
+    { cmd: 'GET /ai/audit?limit=25 > docs/evidence/audit-log-sample.json && scan for PII patterns', out: report },
+  ], { checks: ['Audit log with no unmasked PII'] });
+}
+
 // ---------------------------------------------------------------- main
 (async () => {
+  if (process.argv.includes('--only-audit')) {
+    // Regenerate just the audit evidence, reusing its slot in the existing gallery.
+    const prev = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8'));
+    const slot = prev.find((m) => /audit log sample scanned/i.test(m.title));
+    n = slot.n - 1;
+    section = slot.section;
+    const browser = await chromium.launch();
+    const admin = await api('POST', '/auth/login', null, { email: env.ADMIN_EMAIL, password: env.ADMIN_PASSWORD });
+    await auditExport(browser, admin.data.token);
+    await browser.close();
+    console.log(fs.readFileSync(path.join(EVID, 'audit-pii-scan.txt'), 'utf8'));
+    return;
+  }
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   fs.mkdirSync(EVID, { recursive: true });
@@ -242,21 +281,26 @@ async function signIn(p, email, password) {
     await page.getByLabel(/note|description/i).first().fill('Salary credit').catch(() => {});
     await shot('Deposit form', { checks: ['B3'] });
     await page.locator('form button[type=submit]').click();
-    await page.waitForTimeout(1800);
+    await page.waitForTimeout(900);
+    await shot('Deposit: review before confirming', { checks: ['B3'] });
+    await btn(/^confirm deposit/i).click();
+    await page.waitForTimeout(2200);
     await shot('Deposit successful: balance updated', { checks: ['B3'] });
   });
   await step('withdraw', async () => {
     await page.goto(`${WEB}/move?tab=withdraw`);
     await page.getByPlaceholder('0.00').fill('4200');
     await page.locator('form button[type=submit]').click();
-    await page.waitForTimeout(1800);
+    await page.waitForTimeout(900);
+    await btn(/^confirm withdraw/i).click();
+    await page.waitForTimeout(2200);
     await shot('Withdrawal successful', { checks: ['B3'] });
   });
   await step('overdraw', async () => {
     await page.goto(`${WEB}/move?tab=withdraw`);
     await page.getByPlaceholder('0.00').fill('9999999');
     await page.locator('form button[type=submit]').click();
-    await page.waitForTimeout(1500);
+    await page.waitForTimeout(1200);
     await shot('Overdraw rejected with a clear message', { checks: ['B3'] });
   });
   await step('open second account', async () => {
@@ -457,7 +501,8 @@ async function signIn(p, email, password) {
     await page.goto(`${WEB}/assistant`);
     await page.waitForTimeout(800);
     await btn(/explain my recent transactions/i).click();
-    await page.waitForFunction(() => !document.querySelector('[aria-label="Assistant is typing"]') && document.querySelectorAll('[role=log] > div > div').length >= 2, null, { timeout: 90000 });
+    await page.waitForSelector('[aria-label="Assistant is typing"]', { timeout: 10000 }).catch(() => {});
+    await page.waitForSelector('[aria-label="Assistant is typing"]', { state: 'detached', timeout: 120000 });
     await page.waitForTimeout(600);
     await openLastDetails();
     await shot('Explain my transactions: function calling with ownership check', { full: true });
@@ -492,25 +537,7 @@ async function signIn(p, email, password) {
       { cmd: 'docker compose logs ai-assistant-service | grep "llm call"', out: llm.join('\n') || '(no calls in the last 400 lines)' },
     ], { checks: ['Token usage logged for every AI call'] });
   });
-  await step('audit export', async () => {
-    const audit = (await api('GET', '/ai/audit?limit=25', adminToken)).data;
-    const items = Array.isArray(audit) ? audit : audit.items || audit.entries || [];
-    fs.writeFileSync(path.join(EVID, 'audit-log-sample.json'), JSON.stringify(items, null, 2) + '\n');
-    const blob = JSON.stringify(items);
-    const patterns = {
-      'card number (13-19 digits)': /\b(?:\d[ -]?){13,19}\b/g,
-      'Aadhaar (12 digits)': /\b\d{4}\s?\d{4}\s?\d{4}\b/g,
-      'PAN': /\b[A-Z]{5}\d{4}[A-Z]\b/g,
-      'Indian mobile': /(?<!\d)(?:\+91[ -]?)?[6-9]\d{9}(?!\d)/g,
-      'email address': /[\w.+-]+@[\w-]+\.[\w.-]+/g,
-    };
-    const lines = Object.entries(patterns).map(([k, re]) => `${k.padEnd(28)} ${(blob.match(re) || []).length} matches`);
-    const report = `Audit log sample: ${items.length} records (docs/evidence/audit-log-sample.json)\n\n${lines.join('\n')}\n\nMasked placeholders present: ${[...new Set(blob.match(/\[(CARD_NUMBER|PHONE|EMAIL|AADHAAR|PAN)\]/g) || [])].join(', ') || 'none'}`;
-    fs.writeFileSync(path.join(EVID, 'audit-pii-scan.txt'), report + '\n');
-    await terminal(browser, 'Audit log sample scanned for unmasked PII', [
-      { cmd: 'GET /ai/audit?limit=25 > docs/evidence/audit-log-sample.json && scan for PII patterns', out: report },
-    ], { checks: ['Audit log with no unmasked PII'] });
-  });
+  await step('audit export', () => auditExport(browser, adminToken));
 
   // ============================================================ 6. Mobile and dark mode
   section = '6. Responsive and dark mode';

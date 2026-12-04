@@ -1,0 +1,574 @@
+[
+  {
+    "n": 1,
+    "section": "1. Platform and deployment",
+    "title": "docker compose up: every service running and healthy",
+    "file": "01-docker-compose-up-every-service-running-and-healthy.png",
+    "checks": [
+      "docker compose up starts every service"
+    ],
+    "note": ""
+  },
+  {
+    "n": 2,
+    "section": "1. Platform and deployment",
+    "title": "System status page: all 8 services healthy",
+    "file": "02-system-status-page-all-8-services-healthy.png",
+    "checks": [
+      "docker compose up starts every service"
+    ],
+    "note": ""
+  },
+  {
+    "n": 3,
+    "section": "1. Platform and deployment",
+    "title": "Gateway health aggregation and correlation id",
+    "file": "03-gateway-health-aggregation-and-correlation-id.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 4,
+    "section": "1. Platform and deployment",
+    "title": "RabbitMQ: topic exchange bank.events with bindings",
+    "file": "04-rabbitmq-topic-exchange-bank-events-with-bindings.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 5,
+    "section": "1. Platform and deployment",
+    "title": "RabbitMQ: notification queues and dead-letter queue",
+    "file": "05-rabbitmq-notification-queues-and-dead-letter-queue.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 6,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Sign-in page",
+    "file": "06-sign-in-page.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 7,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Register: new customer with password strength meter",
+    "file": "07-register-new-customer-with-password-strength-meter.png",
+    "checks": [
+      "B1"
+    ],
+    "note": ""
+  },
+  {
+    "n": 8,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Onboarding step 1: customer profile",
+    "file": "08-onboarding-step-1-customer-profile.png",
+    "checks": [
+      "B2"
+    ],
+    "note": ""
+  },
+  {
+    "n": 9,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Onboarding step 2: simulated e-KYC (only last 4 digits stored)",
+    "file": "09-onboarding-step-2-simulated-e-kyc-only-last-4-digits-stored.png",
+    "checks": [
+      "B2"
+    ],
+    "note": ""
+  },
+  {
+    "n": 10,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Onboarding step 3: open first account",
+    "file": "10-onboarding-step-3-open-first-account.png",
+    "checks": [
+      "B2"
+    ],
+    "note": ""
+  },
+  {
+    "n": 11,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Onboarding complete: account number generated",
+    "file": "11-onboarding-complete-account-number-generated.png",
+    "checks": [
+      "B2"
+    ],
+    "note": ""
+  },
+  {
+    "n": 12,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Dashboard: new account with zero balance",
+    "file": "12-dashboard-new-account-with-zero-balance.png",
+    "checks": [
+      "B2"
+    ],
+    "note": ""
+  },
+  {
+    "n": 13,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Deposit form",
+    "file": "13-deposit-form.png",
+    "checks": [
+      "B3"
+    ],
+    "note": ""
+  },
+  {
+    "n": 14,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Deposit: review before confirming",
+    "file": "14-deposit-review-before-confirming.png",
+    "checks": [
+      "B3"
+    ],
+    "note": ""
+  },
+  {
+    "n": 15,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Deposit successful: balance updated",
+    "file": "15-deposit-successful-balance-updated.png",
+    "checks": [
+      "B3"
+    ],
+    "note": ""
+  },
+  {
+    "n": 16,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Withdrawal successful",
+    "file": "16-withdrawal-successful.png",
+    "checks": [
+      "B3"
+    ],
+    "note": ""
+  },
+  {
+    "n": 17,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Overdraw rejected with a clear message",
+    "file": "17-overdraw-rejected-with-a-clear-message.png",
+    "checks": [
+      "B3"
+    ],
+    "note": ""
+  },
+  {
+    "n": 18,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Open another account (current)",
+    "file": "18-open-another-account-current.png",
+    "checks": [
+      "B2"
+    ],
+    "note": ""
+  },
+  {
+    "n": 19,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Accounts list",
+    "file": "19-accounts-list.png",
+    "checks": [
+      "B2"
+    ],
+    "note": ""
+  },
+  {
+    "n": 20,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Transfer: recipient verified with masked name",
+    "file": "20-transfer-recipient-verified-with-masked-name.png",
+    "checks": [
+      "B4"
+    ],
+    "note": ""
+  },
+  {
+    "n": 21,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Transfer: review before sending (unique request id)",
+    "file": "21-transfer-review-before-sending-unique-request-id.png",
+    "checks": [
+      "B4"
+    ],
+    "note": ""
+  },
+  {
+    "n": 22,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Transfer: receipt",
+    "file": "22-transfer-receipt.png",
+    "checks": [
+      "B4"
+    ],
+    "note": ""
+  },
+  {
+    "n": 23,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "B4: same requestId sent 3 times (2 concurrently): money moves once",
+    "file": "23-b4-same-requestid-sent-3-times-2-concurrently-money-moves-on.png",
+    "checks": [
+      "B4"
+    ],
+    "note": ""
+  },
+  {
+    "n": 24,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Dashboard: balances, quick actions, recent activity, trend",
+    "file": "24-dashboard-balances-quick-actions-recent-activity-trend.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 25,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Account detail",
+    "file": "25-account-detail.png",
+    "checks": [
+      "B2"
+    ],
+    "note": ""
+  },
+  {
+    "n": 26,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Statement: newest first with running balance",
+    "file": "26-statement-newest-first-with-running-balance.png",
+    "checks": [
+      "B5"
+    ],
+    "note": ""
+  },
+  {
+    "n": 27,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Statement: date filter and CSV export (dominex-statement-8880-2026-11-28-to-2026-12-04.csv)",
+    "file": "27-statement-date-filter-and-csv-export-dominex-statement-8880-.png",
+    "checks": [
+      "B5"
+    ],
+    "note": ""
+  },
+  {
+    "n": 28,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Notifications recorded asynchronously (RabbitMQ consumer)",
+    "file": "28-notifications-recorded-asynchronously-rabbitmq-consumer.png",
+    "checks": [
+      "B6"
+    ],
+    "note": ""
+  },
+  {
+    "n": 29,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Customer A opens customer B's account: access denied",
+    "file": "29-customer-a-opens-customer-b-s-account-access-denied.png",
+    "checks": [
+      "B7"
+    ],
+    "note": ""
+  },
+  {
+    "n": 30,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "B1 and B7: authentication and data isolation enforced by the API",
+    "file": "30-b1-and-b7-authentication-and-data-isolation-enforced-by-the-.png",
+    "checks": [
+      "B1",
+      "B7"
+    ],
+    "note": ""
+  },
+  {
+    "n": 31,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Sign-in with a wrong password: generic error, no account enumeration",
+    "file": "31-sign-in-with-a-wrong-password-generic-error-no-account-enume.png",
+    "checks": [
+      "B1"
+    ],
+    "note": ""
+  },
+  {
+    "n": 32,
+    "section": "2. Customer journey (B1 to B7)",
+    "title": "Profile and KYC status",
+    "file": "32-profile-and-kyc-status.png",
+    "checks": [
+      "B2"
+    ],
+    "note": ""
+  },
+  {
+    "n": 33,
+    "section": "3. Knowledge base: Blob Storage and vector DB (admin)",
+    "title": "Azure Blob Storage: policy documents in container bank-policies",
+    "file": "33-azure-blob-storage-policy-documents-in-container-bank-polici.png",
+    "checks": [
+      "Five or more documents in Azure Blob Storage"
+    ],
+    "note": ""
+  },
+  {
+    "n": 34,
+    "section": "3. Knowledge base: Blob Storage and vector DB (admin)",
+    "title": "Knowledge base: documents in Blob Storage and vector index statistics",
+    "file": "34-knowledge-base-documents-in-blob-storage-and-vector-index-st.png",
+    "checks": [
+      "Five or more documents in Azure Blob Storage",
+      "Vector database populated"
+    ],
+    "note": ""
+  },
+  {
+    "n": 35,
+    "section": "3. Knowledge base: Blob Storage and vector DB (admin)",
+    "title": "Qdrant dashboard: bank_policies collection",
+    "file": "35-qdrant-dashboard-bank-policies-collection.png",
+    "checks": [
+      "Vector database populated"
+    ],
+    "note": ""
+  },
+  {
+    "n": 36,
+    "section": "3. Knowledge base: Blob Storage and vector DB (admin)",
+    "title": "Qdrant: collection info and a stored chunk with its metadata",
+    "file": "36-qdrant-collection-info-and-a-stored-chunk-with-its-metadata.png",
+    "checks": [
+      "Vector database populated"
+    ],
+    "note": ""
+  },
+  {
+    "n": 37,
+    "section": "3. Knowledge base: Blob Storage and vector DB (admin)",
+    "title": "Upload a new policy document (PDF) to Blob Storage",
+    "file": "37-upload-a-new-policy-document-pdf-to-blob-storage.png",
+    "checks": [
+      "Five or more documents in Azure Blob Storage"
+    ],
+    "note": ""
+  },
+  {
+    "n": 38,
+    "section": "3. Knowledge base: Blob Storage and vector DB (admin)",
+    "title": "Ingestion run: new document indexed, others unchanged",
+    "file": "38-ingestion-run-new-document-indexed-others-unchanged.png",
+    "checks": [
+      "Vector database populated"
+    ],
+    "note": ""
+  },
+  {
+    "n": 39,
+    "section": "3. Knowledge base: Blob Storage and vector DB (admin)",
+    "title": "Re-run ingestion: all documents unchanged, vectors 57 → 57 (no duplicates)",
+    "file": "39-re-run-ingestion-all-documents-unchanged-vectors-57-57-no-du.png",
+    "checks": [
+      "Ingestion re-run does not duplicate chunks"
+    ],
+    "note": ""
+  },
+  {
+    "n": 40,
+    "section": "3. Knowledge base: Blob Storage and vector DB (admin)",
+    "title": "Re-ingestion is idempotent: deterministic point ids, delete-then-upsert per blob",
+    "file": "40-re-ingestion-is-idempotent-deterministic-point-ids-delete-th.png",
+    "checks": [
+      "Ingestion re-run does not duplicate chunks"
+    ],
+    "note": ""
+  },
+  {
+    "n": 41,
+    "section": "4. AI assistant: RAG, guardrails and tools",
+    "title": "Assistant: suggested questions, privacy notice",
+    "file": "41-assistant-suggested-questions-privacy-notice.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 42,
+    "section": "4. AI assistant: RAG, guardrails and tools",
+    "title": "Cited answer from the savings account terms",
+    "file": "42-cited-answer-from-the-savings-account-terms.png",
+    "checks": [
+      "Cited answers demonstrated",
+      "Token usage logged"
+    ],
+    "note": ""
+  },
+  {
+    "n": 43,
+    "section": "4. AI assistant: RAG, guardrails and tools",
+    "title": "Cited answer from the newly uploaded FD policy",
+    "file": "43-cited-answer-from-the-newly-uploaded-fd-policy.png",
+    "checks": [
+      "Cited answers demonstrated"
+    ],
+    "note": ""
+  },
+  {
+    "n": 44,
+    "section": "4. AI assistant: RAG, guardrails and tools",
+    "title": "Not in the documents: safe \"not found\" without guessing",
+    "file": "44-not-in-the-documents-safe-not-found-without-guessing.png",
+    "checks": [
+      "\"Not found\" behaviour demonstrated"
+    ],
+    "note": ""
+  },
+  {
+    "n": 45,
+    "section": "4. AI assistant: RAG, guardrails and tools",
+    "title": "PII masked before the model, the logs and the audit trail",
+    "file": "45-pii-masked-before-the-model-the-logs-and-the-audit-trail.png",
+    "checks": [
+      "PII masking demonstrated"
+    ],
+    "note": ""
+  },
+  {
+    "n": 46,
+    "section": "4. AI assistant: RAG, guardrails and tools",
+    "title": "Prompt injection blocked before any model call",
+    "file": "46-prompt-injection-blocked-before-any-model-call.png",
+    "checks": [
+      "Injection blocking demonstrated"
+    ],
+    "note": ""
+  },
+  {
+    "n": 47,
+    "section": "4. AI assistant: RAG, guardrails and tools",
+    "title": "Action request refused: the assistant cannot move money",
+    "file": "47-action-request-refused-the-assistant-cannot-move-money.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 48,
+    "section": "4. AI assistant: RAG, guardrails and tools",
+    "title": "Request for another customer's data refused",
+    "file": "48-request-for-another-customer-s-data-refused.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 49,
+    "section": "4. AI assistant: RAG, guardrails and tools",
+    "title": "Financial advice / out of scope refused",
+    "file": "49-financial-advice-out-of-scope-refused.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 50,
+    "section": "4. AI assistant: RAG, guardrails and tools",
+    "title": "Escalation to a human: ticket created",
+    "file": "50-escalation-to-a-human-ticket-created.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 51,
+    "section": "4. AI assistant: RAG, guardrails and tools",
+    "title": "Explain my transactions: function calling with ownership check",
+    "file": "51-explain-my-transactions-function-calling-with-ownership-chec.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 52,
+    "section": "5. Governance, audit and cost (admin)",
+    "title": "AI governance: tokens, cost per 1,000 questions, outcomes, active config",
+    "file": "52-ai-governance-tokens-cost-per-1-000-questions-outcomes-activ.png",
+    "checks": [
+      "Token usage logged for every AI call",
+      "Audit log with no unmasked PII"
+    ],
+    "note": ""
+  },
+  {
+    "n": 53,
+    "section": "5. Governance, audit and cost (admin)",
+    "title": "Audit record detail: masked question, outcome, tokens, correlation id",
+    "file": "53-audit-record-detail-masked-question-outcome-tokens-correlati.png",
+    "checks": [
+      "Audit log with no unmasked PII"
+    ],
+    "note": ""
+  },
+  {
+    "n": 54,
+    "section": "5. Governance, audit and cost (admin)",
+    "title": "Admin: customer directory with KYC status",
+    "file": "54-admin-customer-directory-with-kyc-status.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 55,
+    "section": "5. Governance, audit and cost (admin)",
+    "title": "Token usage logged for every Azure OpenAI call (ai-assistant-service logs)",
+    "file": "55-token-usage-logged-for-every-azure-openai-call-ai-assistant-.png",
+    "checks": [
+      "Token usage logged for every AI call"
+    ],
+    "note": ""
+  },
+  {
+    "n": 56,
+    "section": "5. Governance, audit and cost (admin)",
+    "title": "Audit log sample scanned for unmasked PII",
+    "file": "56-audit-log-sample-scanned-for-unmasked-pii.png",
+    "checks": [
+      "Audit log with no unmasked PII"
+    ],
+    "note": ""
+  },
+  {
+    "n": 57,
+    "section": "6. Responsive and dark mode",
+    "title": "Dark mode dashboard",
+    "file": "57-dark-mode-dashboard.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 58,
+    "section": "6. Responsive and dark mode",
+    "title": "Mobile: dashboard with bottom navigation",
+    "file": "58-mobile-dashboard-with-bottom-navigation.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 59,
+    "section": "6. Responsive and dark mode",
+    "title": "Mobile: move money",
+    "file": "59-mobile-move-money.png",
+    "checks": [],
+    "note": ""
+  },
+  {
+    "n": 60,
+    "section": "6. Responsive and dark mode",
+    "title": "Mobile: assistant",
+    "file": "60-mobile-assistant.png",
+    "checks": [],
+    "note": ""
+  }
+]
