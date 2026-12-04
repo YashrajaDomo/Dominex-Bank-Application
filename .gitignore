@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+*.log
+coverage/
+.DS_Store
+eval/results/*.raw.json

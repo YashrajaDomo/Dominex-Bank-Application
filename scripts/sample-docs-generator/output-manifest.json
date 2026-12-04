@@ -1,0 +1,427 @@
+[
+  {
+    "source": "content/01-savings-account-terms.md",
+    "output": "kestrel-savings-account-terms.pdf",
+    "format": "pdf",
+    "title": "Savings Account Terms and Conditions",
+    "summary": "Eligibility, balance requirements, interest slabs, debit card limits, dormancy, nomination and closure rules for Kestrel savings accounts.",
+    "pages": 3,
+    "bytes": 63545,
+    "sections": [
+      {
+        "heading": "1. Definitions",
+        "page": 1
+      },
+      {
+        "heading": "2. Eligibility and Account Opening",
+        "page": 1
+      },
+      {
+        "heading": "3. Minimum Balance Requirements",
+        "page": 1
+      },
+      {
+        "heading": "4. Interest on Savings Balances",
+        "page": 2
+      },
+      {
+        "heading": "5. Debit Card and Digital Banking",
+        "page": 2
+      },
+      {
+        "heading": "6. Cheque Books and Statements",
+        "page": 2
+      },
+      {
+        "heading": "7. Inoperative and Dormant Accounts",
+        "page": 3
+      },
+      {
+        "heading": "8. Nomination and Settlement of Claims",
+        "page": 3
+      },
+      {
+        "heading": "9. Re-KYC and Updating of Records",
+        "page": 3
+      },
+      {
+        "heading": "10. Closure of Account",
+        "page": 3
+      },
+      {
+        "heading": "11. Grievance Redressal",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "source": "content/02-schedule-of-fees-and-charges.md",
+    "output": "kestrel-schedule-of-fees-and-charges.pdf",
+    "format": "pdf",
+    "title": "Schedule of Fees and Charges",
+    "summary": "Tariff tables for savings and current accounts, cash and ATM transactions, debit cards, foreign currency markup, remittances, cheques, loans and service requests.",
+    "pages": 3,
+    "bytes": 61202,
+    "sections": [
+      {
+        "heading": "1. General Notes",
+        "page": 1
+      },
+      {
+        "heading": "2. Savings Account - Minimum Balance Non-Maintenance",
+        "page": 1
+      },
+      {
+        "heading": "3. Savings Account - Transactions and Services",
+        "page": 1
+      },
+      {
+        "heading": "4. Current Account Charges",
+        "page": 2
+      },
+      {
+        "heading": "5. Debit Cards",
+        "page": 2
+      },
+      {
+        "heading": "6. Foreign Currency Transactions",
+        "page": 2
+      },
+      {
+        "heading": "7. Credit Card Charges",
+        "page": 2
+      },
+      {
+        "heading": "8. Card Disputes",
+        "page": 2
+      },
+      {
+        "heading": "9. Remittances and Payments",
+        "page": 3
+      },
+      {
+        "heading": "10. Cheque Related Charges",
+        "page": 3
+      },
+      {
+        "heading": "11. Personal Loan Charges",
+        "page": 3
+      },
+      {
+        "heading": "12. Other Services",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "source": "content/03-personal-loan-eligibility-policy.md",
+    "output": "kestrel-personal-loan-eligibility-policy.docx",
+    "format": "docx",
+    "title": "Personal Loan Eligibility Policy",
+    "summary": "Who can borrow under Kestrel personal loans - age limits, income thresholds, credit score, loan amount, tenure, interest bands, fees and required documents.",
+    "pages": 4,
+    "bytes": 15670,
+    "sections": [
+      {
+        "heading": "1. Purpose and Scope",
+        "page": 1
+      },
+      {
+        "heading": "2. Applicant Categories",
+        "page": 1
+      },
+      {
+        "heading": "3. Age Criteria",
+        "page": 1
+      },
+      {
+        "heading": "4. Income Criteria",
+        "page": 1
+      },
+      {
+        "heading": "5. Employment and Business Stability",
+        "page": 2
+      },
+      {
+        "heading": "6. Credit Bureau Requirements",
+        "page": 2
+      },
+      {
+        "heading": "7. Loan Amount and Tenure",
+        "page": 2
+      },
+      {
+        "heading": "8. Interest Rate Bands",
+        "page": 2
+      },
+      {
+        "heading": "9. Fees, Prepayment and Exceptions",
+        "page": 3
+      },
+      {
+        "heading": "10. Documents Required",
+        "page": 3
+      },
+      {
+        "heading": "11. Co-applicants",
+        "page": 3
+      },
+      {
+        "heading": "12. Turnaround Times",
+        "page": 4
+      },
+      {
+        "heading": "13. Repayment",
+        "page": 4
+      },
+      {
+        "heading": "14. Rejection and Re-application",
+        "page": 4
+      },
+      {
+        "heading": "15. Review of this Policy",
+        "page": 4
+      }
+    ]
+  },
+  {
+    "source": "content/04-card-dispute-chargeback-procedure.md",
+    "output": "kestrel-card-dispute-chargeback-procedure.txt",
+    "format": "txt",
+    "title": "Card Dispute and Chargeback Procedure",
+    "summary": "How customers raise debit and credit card disputes, time limits, temporary credit, customer liability for unauthorised transactions, chargeback stages and escalation.",
+    "pages": 3,
+    "bytes": 8889,
+    "sections": [
+      {
+        "heading": "1. Purpose",
+        "page": 1
+      },
+      {
+        "heading": "2. Types of Disputes",
+        "page": 1
+      },
+      {
+        "heading": "3. Time Limit for Raising a Dispute",
+        "page": 1
+      },
+      {
+        "heading": "4. How to Raise a Dispute",
+        "page": 1
+      },
+      {
+        "heading": "5. Documents Required",
+        "page": 2
+      },
+      {
+        "heading": "6. Temporary Credit and Resolution Timelines",
+        "page": 2
+      },
+      {
+        "heading": "7. Customer Liability for Unauthorised Electronic Transactions",
+        "page": 2
+      },
+      {
+        "heading": "8. ATM Cash Not Dispensed",
+        "page": 3
+      },
+      {
+        "heading": "9. Chargeback Process with Card Networks",
+        "page": 3
+      },
+      {
+        "heading": "10. Recurring Payments and Standing Instructions",
+        "page": 3
+      },
+      {
+        "heading": "11. Escalation",
+        "page": 3
+      },
+      {
+        "heading": "12. Record Keeping",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "source": "content/05-customer-privacy-policy.md",
+    "output": "kestrel-customer-privacy-policy.pdf",
+    "format": "pdf",
+    "title": "Customer Privacy Policy",
+    "summary": "What personal data Kestrel Bank collects, why, who it is shared with, how long it is kept, customer rights under the DPDP Act and how to contact the Data Protection Officer.",
+    "pages": 3,
+    "bytes": 61505,
+    "sections": [
+      {
+        "heading": "1. Introduction",
+        "page": 1
+      },
+      {
+        "heading": "2. Personal Data We Collect",
+        "page": 1
+      },
+      {
+        "heading": "3. Purposes of Processing",
+        "page": 1
+      },
+      {
+        "heading": "4. Consent and Marketing Preferences",
+        "page": 1
+      },
+      {
+        "heading": "5. Sharing of Personal Data",
+        "page": 2
+      },
+      {
+        "heading": "6. Data Storage and Localisation",
+        "page": 2
+      },
+      {
+        "heading": "7. Retention of Personal Data",
+        "page": 2
+      },
+      {
+        "heading": "8. Security Safeguards",
+        "page": 2
+      },
+      {
+        "heading": "9. Your Rights",
+        "page": 3
+      },
+      {
+        "heading": "10. Children and Persons with Disabilities",
+        "page": 3
+      },
+      {
+        "heading": "11. Cookies and Online Tracking",
+        "page": 3
+      },
+      {
+        "heading": "12. Data Protection Officer and Grievances",
+        "page": 3
+      },
+      {
+        "heading": "13. Changes to this Policy",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "source": "content/06-current-account-terms.md",
+    "output": "kestrel-current-account-terms.docx",
+    "format": "docx",
+    "title": "Current Account Terms",
+    "summary": "Variants, eligible entities, AQB requirements, free cash and cheque limits, overdraft, interest, inoperative status and closure rules for Kestrel business current accounts.",
+    "pages": 3,
+    "bytes": 15471,
+    "sections": [
+      {
+        "heading": "1. Applicability",
+        "page": 1
+      },
+      {
+        "heading": "2. Account Variants",
+        "page": 1
+      },
+      {
+        "heading": "3. Eligibility and Documentation",
+        "page": 1
+      },
+      {
+        "heading": "4. Operation of the Account",
+        "page": 2
+      },
+      {
+        "heading": "5. Interest and Overdraft",
+        "page": 2
+      },
+      {
+        "heading": "6. Digital and Cash Management Services",
+        "page": 2
+      },
+      {
+        "heading": "7. Charges",
+        "page": 2
+      },
+      {
+        "heading": "8. Inoperative Accounts",
+        "page": 3
+      },
+      {
+        "heading": "9. Change of Variant",
+        "page": 3
+      },
+      {
+        "heading": "10. Closure of Account",
+        "page": 3
+      },
+      {
+        "heading": "11. Statutory and Tax Matters",
+        "page": 3
+      },
+      {
+        "heading": "12. Grievance Redressal",
+        "page": 3
+      },
+      {
+        "heading": "13. Governing Law",
+        "page": 3
+      }
+    ]
+  },
+  {
+    "source": "content/07-fd-premature-withdrawal-policy.md",
+    "output": "demo-upload/kestrel-fd-premature-withdrawal-policy.pdf",
+    "format": "pdf",
+    "title": "Fixed Deposit Premature Withdrawal Policy",
+    "summary": "(Demo upload) Penalty, minimum lock-in, senior citizen concessions, partial withdrawal, exemptions and payout rules for closing a Kestrel fixed deposit before maturity.",
+    "pages": 2,
+    "bytes": 59127,
+    "sections": [
+      {
+        "heading": "1. Scope",
+        "page": 1
+      },
+      {
+        "heading": "2. Minimum Lock-in Period",
+        "page": 1
+      },
+      {
+        "heading": "3. Penalty on Premature Withdrawal",
+        "page": 1
+      },
+      {
+        "heading": "4. Senior Citizen Exemption Rules",
+        "page": 1
+      },
+      {
+        "heading": "5. Illustration",
+        "page": 2
+      },
+      {
+        "heading": "6. Partial Withdrawal",
+        "page": 2
+      },
+      {
+        "heading": "7. Exemptions from Penalty",
+        "page": 2
+      },
+      {
+        "heading": "8. Tax-Saver Deposits",
+        "page": 2
+      },
+      {
+        "heading": "9. Loan or Overdraft as an Alternative",
+        "page": 2
+      },
+      {
+        "heading": "10. How to Request Premature Withdrawal",
+        "page": 2
+      },
+      {
+        "heading": "11. Auto-Sweep Deposits",
+        "page": 2
+      }
+    ]
+  }
+]

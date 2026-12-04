@@ -1,0 +1,23 @@
+{
+  "name": "ai-assistant-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI assistant: RAG over Blob documents, tool calling, guardrails, audit",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "zod": "^3.24.1",
+    "@azure/storage-blob": "^12.26.0",
+    "js-tiktoken": "^1.0.16",
+    "pdf-parse": "^1.1.1",
+    "jszip": "^3.10.1"
+  }
+}

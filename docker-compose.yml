@@ -1,0 +1,259 @@
+# Kestrel Bank — complete local deployment.  Start everything with:   docker compose up -d --build
+# Each microservice owns its own database container (no shared database).
+
+x-node-service: &node-service
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+x-common-env: &common-env
+  INTERNAL_SERVICE_TOKEN: ${INTERNAL_SERVICE_TOKEN:?Set INTERNAL_SERVICE_TOKEN in .env}
+  HTTP_TIMEOUT_MS: ${HTTP_TIMEOUT_MS:-5000}
+
+x-postgres: &postgres
+  image: postgres:16-alpine
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+    interval: 5s
+    timeout: 3s
+    retries: 20
+
+x-node-health: &node-health
+  interval: 10s
+  timeout: 4s
+  retries: 12
+  start_period: 15s
+
+services:
+  # ---------------------------------------------------------------- infrastructure
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-bank}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-bank-local-only}
+    ports: ["127.0.0.1:${RABBITMQ_UI_PORT:-15672}:15672"]   # management UI
+    volumes: [rabbitmq-data:/var/lib/rabbitmq]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+      start_period: 20s
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+    restart: unless-stopped
+    ports: ["127.0.0.1:${QDRANT_PORT:-6333}:6333"]   # REST + dashboard (/dashboard)
+    volumes: [qdrant-data:/qdrant/storage]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  auth-db:
+    <<: *postgres
+    environment: { POSTGRES_DB: auth, POSTGRES_USER: auth, POSTGRES_PASSWORD: "${AUTH_DB_PASSWORD:-auth-local-only}" }
+    volumes: [auth-db-data:/var/lib/postgresql/data]
+  customer-db:
+    <<: *postgres
+    environment: { POSTGRES_DB: customers, POSTGRES_USER: customers, POSTGRES_PASSWORD: "${CUSTOMER_DB_PASSWORD:-customer-local-only}" }
+    volumes: [customer-db-data:/var/lib/postgresql/data]
+  account-db:
+    <<: *postgres
+    environment: { POSTGRES_DB: accounts, POSTGRES_USER: accounts, POSTGRES_PASSWORD: "${ACCOUNT_DB_PASSWORD:-account-local-only}" }
+    volumes: [account-db-data:/var/lib/postgresql/data]
+  transaction-db:
+    <<: *postgres
+    environment: { POSTGRES_DB: transactions, POSTGRES_USER: transactions, POSTGRES_PASSWORD: "${TRANSACTION_DB_PASSWORD:-transaction-local-only}" }
+    volumes: [transaction-db-data:/var/lib/postgresql/data]
+  notification-db:
+    <<: *postgres
+    environment: { POSTGRES_DB: notifications, POSTGRES_USER: notifications, POSTGRES_PASSWORD: "${NOTIFICATION_DB_PASSWORD:-notification-local-only}" }
+    volumes: [notification-db-data:/var/lib/postgresql/data]
+  ai-db:
+    <<: *postgres
+    environment: { POSTGRES_DB: ai, POSTGRES_USER: ai, POSTGRES_PASSWORD: "${AI_DB_PASSWORD:-ai-local-only}" }
+    volumes: [ai-db-data:/var/lib/postgresql/data]
+
+  # ---------------------------------------------------------------- microservices
+  auth-service:
+    <<: *node-service
+    build: ./services/auth-service
+    environment:
+      <<: *common-env
+      PORT: 4001
+      DATABASE_URL: postgres://auth:${AUTH_DB_PASSWORD:-auth-local-only}@auth-db:5432/auth
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD:-bank-local-only}@rabbitmq:5672
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-2h}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@kestrelbank.example}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
+    depends_on:
+      auth-db: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    healthcheck: { <<: *node-health, test: ["CMD", "wget", "-qO-", "http://localhost:4001/health"] }
+
+  customer-service:
+    <<: *node-service
+    build: ./services/customer-service
+    environment:
+      <<: *common-env
+      PORT: 4002
+      DATABASE_URL: postgres://customers:${CUSTOMER_DB_PASSWORD:-customer-local-only}@customer-db:5432/customers
+    depends_on:
+      customer-db: { condition: service_healthy }
+    healthcheck: { <<: *node-health, test: ["CMD", "wget", "-qO-", "http://localhost:4002/health"] }
+
+  account-service:
+    <<: *node-service
+    build: ./services/account-service
+    environment:
+      <<: *common-env
+      PORT: 4003
+      DATABASE_URL: postgres://accounts:${ACCOUNT_DB_PASSWORD:-account-local-only}@account-db:5432/accounts
+      CUSTOMER_URL: http://customer-service:4002
+    depends_on:
+      account-db: { condition: service_healthy }
+      customer-service: { condition: service_healthy }
+    healthcheck: { <<: *node-health, test: ["CMD", "wget", "-qO-", "http://localhost:4003/health"] }
+
+  transaction-service:
+    <<: *node-service
+    build: ./services/transaction-service
+    environment:
+      <<: *common-env
+      PORT: 4004
+      DATABASE_URL: postgres://transactions:${TRANSACTION_DB_PASSWORD:-transaction-local-only}@transaction-db:5432/transactions
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD:-bank-local-only}@rabbitmq:5672
+      ACCOUNT_URL: http://account-service:4003
+    depends_on:
+      transaction-db: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+      account-service: { condition: service_healthy }
+    healthcheck: { <<: *node-health, test: ["CMD", "wget", "-qO-", "http://localhost:4004/health"] }
+
+  notification-service:
+    <<: *node-service
+    build: ./services/notification-service
+    environment:
+      <<: *common-env
+      PORT: 4006
+      DATABASE_URL: postgres://notifications:${NOTIFICATION_DB_PASSWORD:-notification-local-only}@notification-db:5432/notifications
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-bank}:${RABBITMQ_PASSWORD:-bank-local-only}@rabbitmq:5672
+    depends_on:
+      notification-db: { condition: service_healthy }
+      rabbitmq: { condition: service_healthy }
+    healthcheck: { <<: *node-health, test: ["CMD", "wget", "-qO-", "http://localhost:4006/health"] }
+
+  document-service:
+    <<: *node-service
+    build: ./services/document-service
+    environment:
+      <<: *common-env
+      PORT: 4007
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-bank-policies}
+    healthcheck: { <<: *node-health, test: ["CMD", "wget", "-qO-", "http://localhost:4007/health"] }
+
+  ai-assistant-service:
+    <<: *node-service
+    build: ./services/ai-assistant-service
+    environment:
+      <<: *common-env
+      PORT: 4008
+      DATABASE_URL: postgres://ai:${AI_DB_PASSWORD:-ai-local-only}@ai-db:5432/ai
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-bank_policies}
+      ACCOUNT_URL: http://account-service:4003
+      TRANSACTION_URL: http://transaction-service:4004
+      PROMPTS_DIR: /app/prompts
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_AI_PROJECT_ENDPOINT: ${AZURE_AI_PROJECT_ENDPOINT:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2025-04-01-preview}
+      AZURE_OPENAI_USE_MAX_COMPLETION_TOKENS: ${AZURE_OPENAI_USE_MAX_COMPLETION_TOKENS:-false}
+      AZURE_OPENAI_OMIT_SAMPLING: ${AZURE_OPENAI_OMIT_SAMPLING:-false}
+      AZURE_OPENAI_REASONING_EFFORT: ${AZURE_OPENAI_REASONING_EFFORT:-}
+      AZURE_OPENAI_MIN_COMPLETION_TOKENS: ${AZURE_OPENAI_MIN_COMPLETION_TOKENS:-0}
+      AZURE_OPENAI_CHAT_DEPLOYMENT: ${AZURE_OPENAI_CHAT_DEPLOYMENT:-}
+      AZURE_OPENAI_EMBEDDING_DEPLOYMENT: ${AZURE_OPENAI_EMBEDDING_DEPLOYMENT:-}
+      AZURE_OPENAI_TIMEOUT_MS: ${AZURE_OPENAI_TIMEOUT_MS:-60000}
+      AZURE_OPENAI_MAX_RETRIES: ${AZURE_OPENAI_MAX_RETRIES:-4}
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-bank-policies}
+      PRICE_INPUT_PER_1M_TOKENS: ${PRICE_INPUT_PER_1M_TOKENS:-0.15}
+      PRICE_OUTPUT_PER_1M_TOKENS: ${PRICE_OUTPUT_PER_1M_TOKENS:-0.60}
+      PRICE_EMBEDDING_PER_1M_TOKENS: ${PRICE_EMBEDDING_PER_1M_TOKENS:-0.02}
+      CHUNK_SIZE_TOKENS: ${CHUNK_SIZE_TOKENS:-600}
+      CHUNK_OVERLAP_TOKENS: ${CHUNK_OVERLAP_TOKENS:-80}
+      TOP_K: ${TOP_K:-4}
+      SIMILARITY_THRESHOLD: ${SIMILARITY_THRESHOLD:-0.45}
+      MAX_CONTEXT_TOKENS: ${MAX_CONTEXT_TOKENS:-6000}
+      TEMPERATURE: ${TEMPERATURE:-0.1}
+      TOP_P: ${TOP_P:-0.9}
+      MAX_OUTPUT_TOKENS: ${MAX_OUTPUT_TOKENS:-500}
+      EXPLAIN_TEMPERATURE: ${EXPLAIN_TEMPERATURE:-0.3}
+      MAX_INPUT_CHARS: ${MAX_INPUT_CHARS:-2000}
+      AI_RATE_LIMIT_PER_MINUTE: ${AI_RATE_LIMIT_PER_MINUTE:-10}
+      PROMPT_RAG_VERSION: ${PROMPT_RAG_VERSION:-3}
+      PROMPT_EXPLAIN_VERSION: ${PROMPT_EXPLAIN_VERSION:-1}
+    volumes: ["./prompts:/app/prompts:ro"]    # versioned prompt templates
+    depends_on:
+      ai-db: { condition: service_healthy }
+      qdrant: { condition: service_healthy }
+      account-service: { condition: service_healthy }
+      transaction-service: { condition: service_healthy }
+    healthcheck: { <<: *node-health, test: ["CMD", "wget", "-qO-", "http://localhost:4008/health"] }
+
+  api-gateway:
+    <<: *node-service
+    build: ./services/api-gateway
+    environment:
+      <<: *common-env
+      PORT: 4000
+      AUTH_URL: http://auth-service:4001
+      CUSTOMER_URL: http://customer-service:4002
+      ACCOUNT_URL: http://account-service:4003
+      TRANSACTION_URL: http://transaction-service:4004
+      NOTIFICATION_URL: http://notification-service:4006
+      DOCUMENT_URL: http://document-service:4007
+      AI_URL: http://ai-assistant-service:4008
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+      GATEWAY_RATE_LIMIT_PER_MINUTE: ${GATEWAY_RATE_LIMIT_PER_MINUTE:-300}
+      AUTH_RATE_LIMIT_PER_MINUTE: ${AUTH_RATE_LIMIT_PER_MINUTE:-20}
+    ports: ["${GATEWAY_PORT:-4000}:4000"]
+    depends_on:
+      auth-service: { condition: service_healthy }
+      customer-service: { condition: service_healthy }
+      account-service: { condition: service_healthy }
+      transaction-service: { condition: service_healthy }
+      notification-service: { condition: service_healthy }
+      document-service: { condition: service_healthy }
+      ai-assistant-service: { condition: service_healthy }
+    healthcheck: { <<: *node-health, test: ["CMD", "wget", "-qO-", "http://localhost:4000/health"] }
+
+  web-ui:
+    build: ./web-ui
+    restart: unless-stopped
+    ports: ["${WEB_PORT:-3000}:80"]
+    depends_on:
+      api-gateway: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  rabbitmq-data:
+  qdrant-data:
+  auth-db-data:
+  customer-db-data:
+  account-db-data:
+  transaction-db-data:
+  notification-db-data:
+  ai-db-data:

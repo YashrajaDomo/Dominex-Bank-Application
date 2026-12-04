@@ -1,0 +1,5 @@
+# Keep LF line endings so files work the same inside Linux containers.
+* text=auto eol=lf
+*.pdf binary
+*.docx binary
+*.png binary

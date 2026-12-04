@@ -1,0 +1,14 @@
+{
+  "name": "kestrel-sample-docs-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Renders the Kestrel Bank sample policy documents (PDF, DOCX, TXT) from Markdown sources.",
+  "main": "generate.js",
+  "scripts": {
+    "generate": "node generate.js"
+  },
+  "dependencies": {
+    "docx": "^9.0.0",
+    "pdfkit": "^0.15.0"
+  }
+}

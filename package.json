@@ -1,0 +1,15 @@
+{
+  "name": "kestrel-bank",
+  "private": true,
+  "description": "Kestrel Bank — microservices retail bank with an Azure OpenAI RAG assistant",
+  "scripts": {
+    "up": "docker compose up -d --build",
+    "down": "docker compose down",
+    "reset": "docker compose down -v",
+    "smoke": "node scripts/smoke-test.js",
+    "test:ai": "npm --prefix services/ai-assistant-service test",
+    "experiments": "node eval/run-experiments.js",
+    "sync-common": "node scripts/sync-common.js"
+  },
+  "engines": { "node": ">=20" }
+}
