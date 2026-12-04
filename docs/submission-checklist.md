@@ -7,7 +7,7 @@ OpenAI (`gpt-5-nano`, `text-embedding-3-small`) and Azure Blob Storage (account 
 
 | # | Item | Status | How it was verified | Evidence |
 |---|---|---|---|---|
-| 1 | Repository link with commit history | ☑ history · ☐ link | Work is committed in small, described steps (`git log`). The repository has no remote yet: push it to GitHub/Azure DevOps and paste the link here | `git log --oneline` |
+| 1 | Repository link with commit history | ☑ | Pushed with full history to **https://github.com/YashrajaDomo/Dominex-Bank-Application** (branch `main`). Work is committed in small, described steps | [`../GITHUB_REPOSITORY.txt`](../GITHUB_REPOSITORY.txt) · `git log --oneline` |
 | 2 | README tested on a clean clone | ☑ | Fresh `git clone` into an empty folder → only `.env` supplied → `docker compose up -d --build` (all 17 containers healthy in 2 min 18 s) → `node scripts/smoke-test.js` **20/20** → AI unit tests **23/23** → teardown | [README](../README.md) · log below |
 | 3 | `docker compose up` starts every service | ☑ | 8 services + 6 Postgres + RabbitMQ + Qdrant + web UI, all `healthy`; gateway aggregates health | [01](screenshots/01-docker-compose-up-every-service-running-and-healthy.png) · [02](screenshots/02-system-status-page-all-8-services-healthy.png) · [03](screenshots/03-gateway-health-aggregation-and-correlation-id.png) |
 | 4 | Core banking acceptance checks B1–B7 pass | ☑ | `node scripts/smoke-test.js` → B1–B7 PASS (also on the clean clone) and the UI journey in screenshots 06–32 | see the B1–B7 table below |
@@ -56,9 +56,9 @@ $ node scripts/check-secrets.js
   ok   .env never committed
   ok   .env.example (placeholders) is tracked
 2. Tracked files: secret patterns and the 5 real values from local .env
-  ok   <n> tracked text files scanned
+  ok   204 tracked text files scanned
 3. Git history: every blob ever committed
-  ok   <n> commits, <n> historical file versions: no secret values or patterns
+  ok   10 commits, 286 historical file versions: no secret values or patterns
 
 No secrets in the repository.
 ```

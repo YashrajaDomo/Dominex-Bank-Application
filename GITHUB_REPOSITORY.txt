@@ -1,0 +1,13 @@
+Dominex Bank Application - source repository
+
+GitHub repository:
+https://github.com/YashrajaDomo/Dominex-Bank-Application
+
+Clone:
+git clone https://github.com/YashrajaDomo/Dominex-Bank-Application.git
+
+Branch: main (full commit history included)
+
+Start here: README.md (setup, usage, where everything is, how each requirement is verified)
+Submission checklist with evidence: docs/submission-checklist.md
+Screenshots of every step: docs/screenshots/README.md

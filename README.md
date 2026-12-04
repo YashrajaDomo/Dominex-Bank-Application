@@ -6,6 +6,8 @@ sources). It also explains a customer's own transactions through **function call
 only, with guardrails on every request and a full audit trail. The whole system starts with one Docker Compose
 command.
 
+> **Repository:** https://github.com/YashrajaDomo/Dominex-Bank-Application (see also `GITHUB_REPOSITORY.txt`)
+>
 > **Start here.** This README is the single guide to the project. It says where every file is, how to run and use
 > the app, and how to verify each requirement, with links to the screenshots and evidence for each one.
 
@@ -46,6 +48,7 @@ command.
 ```
 Bank_Application/
 ├── README.md                     ← you are here
+├── GITHUB_REPOSITORY.txt         link to this repository
 ├── docker-compose.yml            one-command deployment: 8 services + 6 Postgres + RabbitMQ + Qdrant + web UI
 ├── .env.example                  every setting with placeholders (copy to .env; .env is git-ignored)
 ├── package.json                  shortcuts: npm run up | down | reset | smoke | test:ai | experiments
@@ -99,8 +102,8 @@ Bank_Application/
 You need Docker Desktop, Node.js 20+, and an Azure OpenAI deployment plus a Storage account (see [section 3](#3-azure-setup)).
 
 ```powershell
-git clone <repository-url> Bank_Application
-cd Bank_Application
+git clone https://github.com/YashrajaDomo/Dominex-Bank-Application.git
+cd Dominex-Bank-Application
 copy .env.example .env                 # macOS/Linux: cp .env.example .env  → then fill in .env (section 4)
 docker compose up -d --build           # first build takes a few minutes; then every service reports "healthy"
 node scripts/smoke-test.js             # 20 end-to-end checks; also uploads and indexes the sample documents
